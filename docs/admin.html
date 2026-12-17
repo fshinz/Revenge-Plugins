@@ -26,7 +26,7 @@
 </head>
 <body>
 <main>
-  <section id="gate" class="card" hidden>
+  <section id="gate" class="card">
     <div class="pill">PRIVATE ADMIN</div>
     <h1>Analytics overview</h1>
     <p class="muted">Enter your admin token to continue.</p>
@@ -48,8 +48,8 @@
       <div class="card"><div class="muted">Daily unique visitors*</div><div class="value" id="unique">—</div></div>
       <div class="card"><div class="muted">Tracked days</div><div class="value" id="days">—</div></div>
     </section>
-    <section class="section card"><h2>Daily traffic · Last 30 days</h2><div class="scroll"><table><thead><tr><th>Date (UTC)</th><th>Views</th><th>Daily unique visitors*</th></tr></thead><tbody id="daily"><tr><td colspan="3">Loading…</td></tr></tbody></table></div></section>
-    <section class="section card"><h2>Popular pages</h2><div class="scroll"><table><thead><tr><th>Path</th><th>Views</th><th>Unique visitors*</th></tr></thead><tbody id="pages"><tr><td colspan="3">Loading…</td></tr></tbody></table></div></section>
+    <section class="section card"><h2>Daily traffic · Last 30 days</h2><div class="scroll"><table><thead><tr><th>Date (UTC)</th><th>Views</th><th>Daily unique visitors*</th></tr></thead><tbody id="daily"></tbody></table></div></section>
+    <section class="section card"><h2>Popular pages</h2><div class="scroll"><table><thead><tr><th>Path</th><th>Views</th><th>Unique visitors*</th></tr></thead><tbody id="pages"></tbody></table></div></section>
     <p class="notice">* Unique visitors are estimated using a daily rotating HMAC of the request IP and user-agent. Raw IP addresses, cookies, session tokens, and authentication credentials are not stored or exposed. The estimate resets each UTC day and is not suitable for identifying individuals.</p>
   </section>
 </main>
@@ -65,52 +65,70 @@ const fmt = (n) => Number(n || 0).toLocaleString();
 const token = () => sessionStorage.getItem(TOKEN_KEY) || "";
 function cell(row, value) { const td = document.createElement("td"); td.textContent = String(value ?? ""); row.appendChild(td); }
 
+/* The dashboard is only ever revealed by render(), which is only reached after a
+   successful, authenticated JSON response. Every failure path stays on the gate. */
 function showGate(message = "") {
   $("dashboard").hidden = true;
   $("gate").hidden = false;
   $("gate-error").textContent = message;
+  $("error").textContent = "";
+  $("views").textContent = "—";
+  $("unique").textContent = "—";
+  $("days").textContent = "—";
+  $("daily").replaceChildren();
+  $("pages").replaceChildren();
   $("token").focus();
 }
 
-function showDashboard() {
+function render(data) {
+  $("views").textContent = fmt(data.totals?.totalViews);
+  $("unique").textContent = fmt(data.totals?.uniqueVisitors);
+  $("days").textContent = fmt(data.totals?.activeDays);
+  const daily = $("daily"); daily.replaceChildren();
+  (data.daily || []).forEach((item) => { const tr = document.createElement("tr"); cell(tr, item.day); cell(tr, fmt(item.views)); cell(tr, fmt(item.uniqueVisitors)); daily.appendChild(tr); });
+  if (!daily.children.length) { const tr = document.createElement("tr"); cell(tr, "No data collected yet"); daily.appendChild(tr); }
+  const pages = $("pages"); pages.replaceChildren();
+  (data.popularPages || []).forEach((item) => { const tr = document.createElement("tr"); cell(tr, item.path); cell(tr, fmt(item.views)); cell(tr, fmt(item.uniqueVisitors)); pages.appendChild(tr); });
+  if (!pages.children.length) { const tr = document.createElement("tr"); cell(tr, "No data collected yet"); pages.appendChild(tr); }
+  $("error").textContent = "";
   $("gate").hidden = true;
   $("dashboard").hidden = false;
 }
 
 async function load() {
-  const error = $("error");
-  error.textContent = "";
-  if (!API_BASE) {
-    showGate("Not configured yet: deploy the Worker, then set API_BASE in docs/admin.html.");
-    return;
-  }
+  if (!API_BASE) { showGate("Not configured yet: set API_BASE in docs/admin.html."); return; }
   const button = $("refresh");
   button.disabled = true;
   try {
-    const response = await fetch(`${API_BASE}/api/admin/stats`, {
-      cache: "no-store",
-      headers: { Authorization: `Bearer ${token()}` }
-    });
-    if (response.status === 401 || response.status === 403) {
-      sessionStorage.removeItem(TOKEN_KEY);
-      showGate(token() ? "That token was rejected." : "Token required.");
+    let response;
+    try {
+      response = await fetch(`${API_BASE}/api/admin/stats`, {
+        cache: "no-store",
+        headers: { Authorization: `Bearer ${token()}` }
+      });
+    } catch {
+      showGate("Can't reach the analytics API. The Worker may not be deployed, or this origin is not allowed.");
       return;
     }
-    if (!response.ok) throw new Error(`Analytics API returned HTTP ${response.status}.`);
-    const data = await response.json();
-    showDashboard();
-    $("views").textContent = fmt(data.totals?.totalViews);
-    $("unique").textContent = fmt(data.totals?.uniqueVisitors);
-    $("days").textContent = fmt(data.totals?.activeDays);
-    const daily = $("daily"); daily.replaceChildren();
-    (data.daily || []).forEach((item) => { const tr = document.createElement("tr"); cell(tr, item.day); cell(tr, fmt(item.views)); cell(tr, fmt(item.uniqueVisitors)); daily.appendChild(tr); });
-    if (!daily.children.length) { const tr = document.createElement("tr"); cell(tr, "No data collected yet"); daily.appendChild(tr); }
-    const pages = $("pages"); pages.replaceChildren();
-    (data.popularPages || []).forEach((item) => { const tr = document.createElement("tr"); cell(tr, item.path); cell(tr, fmt(item.views)); cell(tr, fmt(item.uniqueVisitors)); pages.appendChild(tr); });
-    if (!pages.children.length) { const tr = document.createElement("tr"); cell(tr, "No data collected yet"); pages.appendChild(tr); }
-  } catch (e) {
-    showDashboard();
-    error.textContent = e.message;
+
+    if (response.status === 401 || response.status === 403) {
+      sessionStorage.removeItem(TOKEN_KEY);
+      showGate("That token was rejected.");
+      return;
+    }
+    if (!response.ok) {
+      showGate(`Analytics API returned HTTP ${response.status}.`);
+      return;
+    }
+
+    let data;
+    try {
+      data = await response.json();
+    } catch {
+      showGate("The analytics API returned something that was not JSON.");
+      return;
+    }
+    render(data);
   } finally {
     button.disabled = false;
   }
@@ -127,7 +145,7 @@ $("gate-form").addEventListener("submit", (event) => {
 $("refresh").addEventListener("click", load);
 $("logout").addEventListener("click", () => { sessionStorage.removeItem(TOKEN_KEY); showGate("Locked."); });
 
-if (!API_BASE) showGate("Not configured yet: deploy the Worker, then set API_BASE in docs/admin.html.");
+if (!API_BASE) showGate("Not configured yet: set API_BASE in docs/admin.html.");
 else if (token()) load();
 else showGate();
 </script>

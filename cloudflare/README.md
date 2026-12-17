@@ -90,3 +90,13 @@ npx wrangler deploy
 | `POST` | `/api/track`        | none (origin-restricted)      |
 | `GET`  | `/api/admin/stats`  | `Authorization: Bearer <token>` or Access JWT |
 | `GET`  | `/`                 | none, health check            |
+
+## Tests
+
+```sh
+node cloudflare/test-admin-gate.mjs   # dashboard stays locked on every non-200 path
+```
+
+The admin page is public — the security boundary is the Worker's `401`. This test makes sure the
+dashboard is only ever revealed by a successful, authenticated JSON response (it used to unlock on
+network/CORS errors, which is exactly the bug it now prevents).
