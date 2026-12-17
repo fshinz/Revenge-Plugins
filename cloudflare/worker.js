@@ -242,6 +242,55 @@ export default {
       });
     }
 
+    if (url.pathname === "/api/lastfm" && request.method === "GET") {
+      const apiKey = env.LASTFM_API_KEY;
+      if (!apiKey) return json(request, env, { error: "Last.fm is not configured" }, 503);
+
+      const configuredUser = String(env.LASTFM_USER || "").trim();
+      const user = configuredUser || String(url.searchParams.get("user") || "").trim();
+      if (!/^[A-Za-z0-9_.-]{1,64}$/.test(user)) return json(request, env, { error: "Invalid user" }, 400);
+
+      const requestedLimit = Number.parseInt(url.searchParams.get("limit") || "8", 10);
+      const limit = String(Math.min(Math.max(Number.isFinite(requestedLimit) ? requestedLimit : 8, 1), 20));
+
+      const upstream = new URL("https://ws.audioscrobbler.com/2.0/");
+      upstream.searchParams.set("method", "user.getrecenttracks");
+      upstream.searchParams.set("user", user);
+      upstream.searchParams.set("api_key", apiKey); // server-side only, never sent to the browser
+      upstream.searchParams.set("format", "json");
+      upstream.searchParams.set("limit", limit);
+
+      const hasCache = typeof caches !== "undefined" && Boolean(caches.default);
+      const cacheKey = new Request(upstream.toString());
+      if (hasCache) {
+        const hit = await caches.default.match(cacheKey);
+        if (hit) {
+          return new Response(hit.body, {
+            headers: { ...corsHeaders(request, env), "Content-Type": "application/json; charset=utf-8", "X-Cache": "HIT", "Cache-Control": "public, max-age=60" },
+          });
+        }
+      }
+
+      let response;
+      try {
+        response = await fetch(upstream.toString(), { headers: { "User-Agent": "revenge-plugins-site" } });
+      } catch {
+        return json(request, env, { error: "Last.fm unreachable" }, 502);
+      }
+      if (!response.ok) return json(request, env, { error: `Last.fm returned ${response.status}` }, 502);
+
+      const body = await response.text();
+      if (hasCache) {
+        await caches.default.put(
+          cacheKey,
+          new Response(body, { headers: { "Content-Type": "application/json", "Cache-Control": "public, max-age=60" } })
+        );
+      }
+      return new Response(body, {
+        headers: { ...corsHeaders(request, env), "Content-Type": "application/json; charset=utf-8", "Cache-Control": "public, max-age=60" },
+      });
+    }
+
     if (url.pathname === "/" || url.pathname === "/api") {
       return json(request, env, { ok: true, service: "revenge-plugins-analytics" });
     }

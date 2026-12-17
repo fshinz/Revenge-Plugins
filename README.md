@@ -76,4 +76,11 @@ why the dashboard shows "unique visitors" but never an IP.
 
 To turn analytics off completely, set `ANALYTICS_ENDPOINT = ""` in `docs/index.html` (the
 beacon then makes no request at all) and optionally set `API_BASE = ""` in `docs/admin.html`.
+
+### Last.fm
+
+The music widgets do **not** contain an API key. They call the Worker's `/api/lastfm` proxy, which
+adds the key from the `LASTFM_API_KEY` secret server-side and caches for 60 s. A static site cannot
+hide a key — anything in `index.html` is downloaded by every visitor, private repo or not.
+
 Setup, bindings and troubleshooting are documented in [`cloudflare/README.md`](./cloudflare/README.md).

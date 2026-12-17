@@ -402,8 +402,9 @@
 
     // CONFIGURATION
     const DISCORD_USER_ID = "1381008677301129257";
+    /* All third-party calls go through the Worker, so no API key ever reaches the browser. */
+    const WORKER_ORIGIN = "https://revenge-plugins-analytics.fshinz.workers.dev";
     const LASTFM_USER = "shins-";
-    const LASTFM_API_KEY = "f8db374b837c157413583fddba6fdcec"; // Insert Last.fm API Key here
 
     if (window.lucide) lucide.createIcons();
 
@@ -753,13 +754,9 @@
       const list = document.getElementById("music-list");
       const totalEl = document.getElementById("lfm-total");
 
-      if (!LASTFM_API_KEY) {
-        if (list) list.innerHTML = `<div class="empty-state">Add your Last.fm API Key to script to fetch scrobbles.</div>`;
-        return;
-      }
-
       try {
-        const res = await fetch(`https://ws.audioscrobbler.com/2.0/?method=user.getrecenttracks&user=${LASTFM_USER}&api_key=${LASTFM_API_KEY}&format=json&limit=8`);
+        const res = await fetch(`${WORKER_ORIGIN}/api/lastfm?user=${encodeURIComponent(LASTFM_USER)}&limit=8`);
+        if (!res.ok) throw new Error(`lastfm ${res.status}`);
         const data = await res.json();
         
         if (totalEl) {
@@ -789,7 +786,7 @@
 
     /* Privacy-first page-view counter.
        Leave ANALYTICS_ENDPOINT empty and nothing at all is collected — no request is made. */
-    const ANALYTICS_ENDPOINT = "https://revenge-plugins-analytics.fshinz.workers.dev/api/track";
+    const ANALYTICS_ENDPOINT = WORKER_ORIGIN + "/api/track";
     function recordPageView() {
       if (!ANALYTICS_ENDPOINT) return;
       if (location.protocol === "file:" || !/^https?:$/.test(location.protocol)) return;
