@@ -8,7 +8,7 @@ workers_dev = true
 [[d1_databases]]
 binding = "DB"
 database_name = "revenge-plugins-analytics"
-database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+database_id = "7ee5496b-7991-45eb-80ca-e9f753e1fe3a"
 
 [vars]
 # Only this origin may post page views.
