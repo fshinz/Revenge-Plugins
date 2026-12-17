@@ -85,7 +85,12 @@ npx wrangler secret put ADMIN_TOKEN
 npx wrangler deploy
 ```
 
-## Last.fm proxy
+## Last.fm proxy (currently unused)
+
+> **Status:** Last.fm now answers `Pro Required` (error 33) for `user.getrecenttracks` *and*
+> `user.getinfo`, and the old keyless RSS feed returns 404. The live-scrobble widgets were
+> therefore removed from the site. The proxy below is kept for anyone with a Pro subscription —
+> re-add the widget and it works again. Without Pro, skip the `LASTFM_API_KEY` secret entirely.
 
 The site never holds a Last.fm API key. It calls `GET /api/lastfm?user=<name>&limit=<1-20>` and the
 Worker adds the key server-side, caching the response for 60 s.
