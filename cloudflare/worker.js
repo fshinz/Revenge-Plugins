@@ -277,7 +277,18 @@ export default {
       } catch {
         return json(request, env, { error: "Last.fm unreachable" }, 502);
       }
-      if (!response.ok) return json(request, env, { error: `Last.fm returned ${response.status}` }, 502);
+      if (!response.ok) {
+        // Surface Last.fm's own reason (e.g. invalid/suspended key) — it is never a secret.
+        const text = await response.text().catch(() => "");
+        let detail = "";
+        try {
+          const parsed = JSON.parse(text);
+          detail = String(parsed.message || parsed.error || "");
+        } catch {
+          detail = text.slice(0, 160);
+        }
+        return json(request, env, { error: `Last.fm returned ${response.status}`, detail }, 502);
+      }
 
       const body = await response.text();
       if (hasCache) {

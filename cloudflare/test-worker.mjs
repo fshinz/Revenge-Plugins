@@ -81,8 +81,11 @@ const call = (path, { method = "GET", headers = {}, body, e = env } = {}) =>
   const unpinned = { ...env, LASTFM_API_KEY: "SECRET_KEY" };
   check("lastfm rejects a junk user", (await call("/api/lastfm?user=%3Cscript%3E", { e: unpinned })).status === 400);
 
-  globalThis.fetch = async () => new Response("down", { status: 500 });
-  check("lastfm maps upstream errors to 502", (await call("/api/lastfm", { e: keyedEnv })).status === 502);
+  globalThis.fetch = async () => new Response(JSON.stringify({ error: 10, message: "Invalid API key" }), { status: 403 });
+  const upstreamErr = await call("/api/lastfm", { e: keyedEnv });
+  const upstreamErrBody = await upstreamErr.json();
+  check("lastfm maps upstream errors to 502", upstreamErr.status === 502);
+  check("lastfm passes Last.fm's reason through", upstreamErrBody.detail === "Invalid API key", JSON.stringify(upstreamErrBody));
 
   globalThis.fetch = realFetch;
 }
