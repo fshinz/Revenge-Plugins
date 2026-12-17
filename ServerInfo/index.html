@@ -387,8 +387,9 @@
 <script>
   // CONFIGURATION
   const DISCORD_USER_ID = "1381008677301129257";
+  /* Last.fm is proxied by the Worker, so no API key is exposed in the page. */
+  const WORKER_ORIGIN = "https://revenge-plugins-analytics.fshinz.workers.dev";
   const LASTFM_USER = "shins-";
-  const LASTFM_API_KEY = "YOUR_LASTFM_API_KEY"; // Insert key here
 
   const toast = document.getElementById("toast");
   let pluginsData = [];
@@ -528,14 +529,9 @@
     const list = document.getElementById("music-list");
     const banner = document.getElementById("lastfm-banner");
 
-    if (!LASTFM_API_KEY || LASTFM_API_KEY === "f8db374b837c157413583fddba6fdcec") {
-      banner.textContent = "Last.fm integration requires an API key.";
-      list.innerHTML = `<div class="empty-state">Add your Last.fm API Key to script to fetch scrobbles.</div>`;
-      return;
-    }
-
     try {
-      const res = await fetch(`https://ws.audioscrobbler.com/2.0/?method=user.getrecenttracks&user=${LASTFM_USER}&api_key=${LASTFM_API_KEY}&format=json&limit=8`);
+      const res = await fetch(`${WORKER_ORIGIN}/api/lastfm?user=${encodeURIComponent(LASTFM_USER)}&limit=8`);
+      if (!res.ok) throw new Error(`lastfm ${res.status}`);
       const data = await res.json();
       
       const totalScrobbles = Number(data.recenttracks?.["@attr"]?.total || 0).toLocaleString();
