@@ -1,798 +1,797 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0b0c0f">
-<meta name="description" content="fshinz's Revenge plugins">
-<title>fshinz / Revenge Plugins</title>
-
-<style>
-:root {
---background: #0b0c0f;
---surface: #111318;
---surface-hover: #151820;
-
---border: #242833;
---border-hover: #363c49;
-
---text: #f1f3f5;
---muted: #9299a6;
---dim: #666d79;
-
---max-width: 1050px;
-}
-
-* {
-box-sizing: border-box;
-}
-
-html {
-background: var(--background);
-}
-
-body {
-margin: 0;
-min-height: 100vh;
-
-background:
-radial-gradient(
-circle at 50% -20%,
-rgba(255, 255, 255, 0.045),
-transparent 35%
-),
-var(--background);
-
-color: var(--text);
-
-font-family:
-Inter,
-ui-sans-serif,
-system-ui,
--apple-system,
-BlinkMacSystemFont,
-"Segoe UI",
-sans-serif;
-
-font-size: 15px;
-line-height: 1.6;
-}
-
-a {
-color: inherit;
-text-decoration: none;
-}
-
-button,
-input {
-font: inherit;
-}
-
-.container {
-width: min(calc(100% - 40px), var(--max-width));
-margin: 0 auto;
-}
-
-/* Header */
-
-header {
-height: 72px;
-display: flex;
-align-items: center;
-justify-content: space-between;
-
-border-bottom: 1px solid var(--border);
-}
-
-.brand {
-font-weight: 700;
-letter-spacing: -0.02em;
-}
-
-.brand span {
-color: var(--muted);
-font-weight: 500;
-}
-
-.github-link {
-color: var(--muted);
-font-size: 14px;
-transition: color 0.15s ease;
-}
-
-.github-link:hover {
-color: var(--text);
-}
-
-/* Hero */
-
-.hero {
-padding: 82px 0 48px;
-}
-
-.eyebrow {
-color: var(--muted);
-font-size: 13px;
-margin-bottom: 12px;
-}
-
-h1 {
-margin: 0 0 16px;
-
-font-size: clamp(36px, 6vw, 58px);
-line-height: 1.02;
-letter-spacing: -0.045em;
-}
-
-.hero-description {
-max-width: 650px;
-margin: 0;
-
-color: var(--muted);
-font-size: 17px;
-}
-
-/* Toolbar */
-
-.toolbar {
-display: flex;
-align-items: center;
-justify-content: space-between;
-
-gap: 12px;
-margin-bottom: 20px;
-}
-
-.plugin-count {
-color: var(--dim);
-font-size: 13px;
-}
-
-.search {
-width: 330px;
-
-padding: 11px 13px;
-
-background: var(--surface);
-
-border: 1px solid var(--border);
-border-radius: 9px;
-
-outline: none;
-color: var(--text);
-}
-
-.search::placeholder {
-color: var(--dim);
-}
-
-.search:focus {
-border-color: var(--border-hover);
-}
-
-/* Plugin grid */
-
-.plugins {
-display: grid;
-
-grid-template-columns:
-repeat(2, minmax(0, 1fr));
-
-gap: 10px;
-}
-
-.plugin {
-display: block;
-
-padding: 19px 20px;
-
-background: var(--surface);
-
-border: 1px solid var(--border);
-border-radius: 10px;
-
-transition:
-transform 0.15s ease,
-background 0.15s ease,
-border-color 0.15s ease;
-}
-
-.plugin:hover {
-transform: translateY(-1px);
-
-background: var(--surface-hover);
-border-color: var(--border-hover);
-}
-
-.plugin-header {
-display: flex;
-align-items: flex-start;
-justify-content: space-between;
-
-gap: 12px;
-}
-
-.plugin-name {
-font-size: 16px;
-font-weight: 650;
-
-letter-spacing: -0.015em;
-}
-
-.plugin-version {
-color: var(--dim);
-
-font-family:
-ui-monospace,
-SFMono-Regular,
-Menlo,
-monospace;
-
-font-size: 12px;
-white-space: nowrap;
-}
-
-.plugin-description {
-min-height: 43px;
-
-margin: 7px 0 18px;
-
-color: var(--muted);
-font-size: 13.5px;
-}
-
-.plugin-footer {
-display: flex;
-align-items: center;
-justify-content: space-between;
-
-color: var(--dim);
-font-size: 12px;
-}
-
-.copy-button {
-padding: 5px 9px;
-
-border: 1px solid var(--border);
-border-radius: 6px;
-
-background: transparent;
-color: var(--muted);
-
-cursor: pointer;
-
-transition:
-color 0.15s ease,
-border-color 0.15s ease;
-}
-
-.copy-button:hover {
-color: var(--text);
-border-color: var(--border-hover);
-}
-
-/* Empty state */
-
-.empty {
-grid-column: 1 / -1;
-
-padding: 45px;
-
-text-align: center;
-
-color: var(--muted);
-
-border: 1px dashed var(--border);
-border-radius: 10px;
-}
-
-/* Footer */
-
-footer {
-margin-top: 70px;
-padding: 28px 0 40px;
-
-border-top: 1px solid var(--border);
-
-color: var(--dim);
-font-size: 13px;
-}
-
-footer a {
-color: var(--dim);
-}
-
-footer a:hover {
-color: var(--text);
-}
-
-/* Toast */
-
-.toast {
-position: fixed;
-
-left: 50%;
-bottom: 24px;
-
-transform:
-translateX(-50%)
-translateY(10px);
-
-padding: 8px 13px;
-
-background: #f1f3f5;
-color: #0b0c0f;
-
-border-radius: 7px;
-
-font-size: 13px;
-font-weight: 600;
-
-opacity: 0;
-pointer-events: none;
-
-transition: 0.18s ease;
-}
-
-.toast.visible {
-opacity: 1;
-
-transform:
-translateX(-50%)
-translateY(0);
-}
-
-/* Mobile */
-
-@media (max-width: 700px) {
-
-.container {
-width: min(
-calc(100% - 28px),
-var(--max-width)
-);
-}
-
-header {
-height: 62px;
-}
-
-.hero {
-padding: 58px 0 38px;
-}
-
-.toolbar {
-align-items: stretch;
-flex-direction: column;
-}
-
-.search {
-width: 100%;
-}
-
-.plugins {
-grid-template-columns: 1fr;
-}
-
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0d0e">
+  <title>fshin</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    :root {
+      --bg-dark: #070708;
+      --card-bg: rgba(17, 17, 20, 0.82);
+      --card-hover: rgba(27, 20, 23, 0.96);
+      --card-border: rgba(239, 51, 64, 0.18);
+      --card-border-hover: rgba(239, 51, 64, 0.55);
+      --accent: #ef3340;
+      --text-main: #f5f3f5;
+      --text-muted: #aaa2a7;
+      --text-dim: #777078;
+      --font-mono: 'JetBrains Mono', monospace;
+      --font-sans: 'Sora', sans-serif;
+
+      --status-online: #3ba55d;
+      --status-idle: #faa61a;
+      --status-dnd: #ed4245;
+      --status-offline: #747f8d;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    html { 
+      background: var(--bg-dark); 
+    }
+
+    body {
+      background: radial-gradient(circle at 100% 0%, rgba(239, 51, 64, 0.12) 0%, rgba(30, 24, 12, 0.05) 40%, var(--bg-dark) 75%), var(--bg-dark);
+      background-attachment: fixed;
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      display: flex;
+      justify-content: center;
+      padding: 2rem 1rem 5rem;
+      min-height: 100vh;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+
+    /* Loading Overlay */
+    .loading-main-container {
+      position: fixed;
+      inset: 0;
+      background: var(--bg-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+    .loading-main-container.hidden { opacity: 0; visibility: hidden; }
+    .loading-infinity { width: 80px; }
+    .loading-infinity-track { stroke: rgba(239, 51, 64, 0.15); stroke-width: 4; }
+    .loading-infinity-dash {
+      stroke: var(--accent);
+      stroke-width: 4;
+      stroke-dasharray: 0.2 0.8;
+      animation: dash 1.5s linear infinite;
+    }
+    @keyframes dash { 100% { stroke-dashoffset: -1; } }
+
+    /* Navbar — Fixed top right */
+    .navbar {
+      position: fixed;
+      top: 1.25rem;
+      right: 1.5rem;
+      z-index: 1000;
+    }
+    .navbar-inner {
+      background: rgba(16, 14, 10, 0.85);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--card-border);
+      border-radius: 999px;
+      padding: 0.4rem 1rem;
+      display: flex;
+      align-items: center;
+    }
+    .nav-links { display: flex; gap: 1rem; list-style: none; }
+    .nav-link {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: color 0.2s;
+    }
+    .nav-link:hover, .nav-link.active { color: var(--accent); }
+
+    /* Layout */
+    .standard-container { width: 100%; max-width: 650px; margin-top: 3rem; }
+    .page { display: none; }
+    .page.active { display: block; }
+
+    /* Hero Section */
+    .hero { display: flex; gap: 1.5rem; align-items: center; padding: 2rem 0; }
+    .avatar-wrap { position: relative; width: 80px; height: 80px; flex-shrink: 0; }
+    .avatar {
+      width: 100%; height: 100%; border-radius: 50%;
+      background: var(--card-bg); border: 2px solid var(--card-border); object-fit: cover;
+    }
+    .avatar-decor { position: absolute; inset: -10%; width: 120%; height: 120%; pointer-events: none; }
+    .hero-info { display: flex; flex-direction: column; gap: 0.25rem; }
+    .username { font-family: var(--font-mono); font-size: 1.5rem; font-weight: 700; color: var(--text-main); }
+    .role { font-size: 0.875rem; color: var(--text-muted); display: flex; align-items: center; gap: 0.5rem; }
+    .presence-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; background: var(--status-offline); }
+    .status { font-size: 0.9rem; color: var(--text-muted); }
+    .chips { margin-top: 0.5rem; }
+    .chip {
+      background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 6px;
+      padding: 0.25rem 0.6rem; font-size: 0.75rem; font-family: var(--font-mono);
+      color: var(--accent); display: inline-flex; align-items: center; gap: 0.4rem;
+    }
+
+    /* Section Dividers */
+    .stats { margin-top: 2rem; }
+    .stats-divider { height: 1px; background: var(--card-border); margin-bottom: 1rem; }
+    .capture-box {
+      background: var(--card-bg); border: 1px solid var(--card-border); padding: 0.2rem 0.6rem;
+      border-radius: 4px; font-size: 0.75rem; font-family: var(--font-mono);
+      text-transform: uppercase; color: var(--accent);
+    }
+
+    /* Grids & Cards */
+    .social-grid, .explore-grid, .activity-grid, .plugins-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin-top: 1rem;
+    }
+    .social-card, .explore-card, .activity-card, .plugin-card {
+      background: var(--card-bg); backdrop-filter: blur(8px);
+      border: 1px solid var(--card-border); border-radius: 12px;
+      padding: 1rem; display: flex; align-items: center; gap: 1rem;
+      transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+    .social-card:hover, .explore-card:hover, .plugin-card:hover {
+      transform: translateY(-2px); border-color: var(--card-border-hover); background: var(--card-hover);
+    }
+    .social-icon, .explore-icon, .activity-art {
+      font-size: 1.25rem; color: var(--accent); width: 44px; height: 44px;
+      background: rgba(239, 51, 64, 0.06); border: 1px solid rgba(239, 51, 64, 0.12);
+      border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; overflow: hidden;
+    }
+    .activity-art img { width: 100%; height: 100%; object-fit: cover; }
+    .social-info, .explore-info, .activity-body { display: flex; flex-direction: column; }
+    .social-nick, .explore-title, .activity-name, .plugin-title { font-weight: 600; font-size: 0.95rem; color: var(--text-main); }
+    .social-handle, .explore-sub, .activity-details, .plugin-desc { font-size: 0.8rem; color: var(--text-muted); }
+    .explore-arrow { margin-left: auto; color: var(--accent); font-size: 0.8rem; }
+
+    /* Plugin Card Layout */
+    .plugin-card { flex-direction: column; align-items: stretch; gap: 0.5rem; }
+    .plugin-head { display: flex; justify-content: space-between; align-items: center; }
+    .plugin-ver { font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent); }
+    .plugin-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 0.5rem; }
+    .copy-btn {
+      background: rgba(239, 51, 64, 0.08); border: 1px solid var(--card-border);
+      color: var(--accent); padding: 0.25rem 0.6rem; border-radius: 6px;
+      font-size: 0.75rem; cursor: pointer; transition: all 0.2s;
+    }
+    .copy-btn:hover { background: rgba(239, 51, 64, 0.2); border-color: var(--card-border-hover); }
+    .search-input {
+      width: 100%; padding: 0.75rem 1rem; background: var(--card-bg);
+      border: 1px solid var(--card-border); border-radius: 8px; color: var(--text-main);
+      outline: none; font-size: 0.875rem; margin-top: 1rem;
+    }
+    .search-input:focus { border-color: var(--card-border-hover); }
+
+    /* Page Headers */
+    .page-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 1.5rem; }
+    .page-title { font-family: var(--font-mono); font-size: 1.75rem; color: var(--text-main); }
+    .page-subtitle { color: var(--text-muted); font-size: 0.875rem; }
+    .page-link-btn {
+      background: var(--card-bg); border: 1px solid var(--card-border); color: var(--accent);
+      padding: 0.4rem 0.8rem; border-radius: 8px; font-size: 0.8rem; display: flex; align-items: center; gap: 0.4rem;
+    }
+
+    /* Last.fm Stats & Tracks */
+    .lfm-box { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 12px; padding: 1rem; margin-bottom: 1.5rem; }
+    .lfm-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--card-border); }
+    .lfm-stat { display: flex; flex-direction: column; }
+    .lfm-stat-label { font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; }
+    .lfm-stat-value { font-family: var(--font-mono); font-weight: 700; font-size: 1.1rem; color: var(--accent); }
+    .music-list { display: flex; flex-direction: column; gap: 0.75rem; margin-top: 1rem; }
+    .music-card { display: flex; align-items: center; gap: 1rem; padding: 0.75rem 1rem; background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 10px; }
+    .track-art { width: 48px; height: 48px; border-radius: 6px; object-fit: cover; flex-shrink: 0; }
+    .track-details { flex-grow: 1; display: flex; flex-direction: column; }
+    .track-name { font-weight: 600; font-size: 0.9rem; color: var(--text-main); }
+    .track-artist { color: var(--text-muted); font-size: 0.8rem; }
+    .playing-tag { color: var(--accent); font-size: 0.75rem; font-weight: 600; display: flex; align-items: center; gap: 0.4rem; }
+    .empty-state, .media-note { color: var(--text-muted); font-size: 0.85rem; padding: 1rem; text-align: center; }
+
+    /* Toast */
+    .toast {
+      position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(10px);
+      padding: 8px 16px; background: var(--accent); color: var(--bg-dark); border-radius: 8px;
+      font-size: 0.8rem; font-weight: 700; opacity: 0; pointer-events: none; transition: all 0.2s ease; z-index: 10000;
+    }
+    .toast.visible { opacity: 1; transform: translateX(-50%) translateY(0); }
+  
+    /* CART3R refresh: plugin catalog and privacy-first status */
+    .catalog-toolbar { display:flex; gap:.65rem; align-items:center; justify-content:space-between; flex-wrap:wrap; margin:1rem 0; }
+    .catalog-meta { color:var(--text-muted); font-size:.78rem; }
+    .catalog-actions { display:flex; gap:.5rem; align-items:center; }
+    .catalog-button { border:1px solid var(--card-border); background:var(--card-bg); color:var(--text-main); padding:.55rem .8rem; border-radius:8px; cursor:pointer; font-size:.8rem; }
+    .catalog-button.primary { color:var(--bg-dark); background:var(--accent); border-color:var(--accent); font-weight:700; }
+    .catalog-button:disabled { opacity:.55; cursor:wait; }
+    .plugin-card { min-width:0; }
+    .plugin-title { overflow-wrap:anywhere; }
+    .plugin-desc { overflow-wrap:anywhere; }
+    .site-footer { margin-top:3rem; padding-top:1rem; border-top:1px solid var(--card-border); color:var(--text-muted); font-size:.75rem; display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap; }
+    .privacy-note { color:var(--text-muted); font-size:.75rem; line-height:1.5; margin-top:.75rem; }
+    @media(max-width:600px){ .catalog-toolbar { align-items:stretch; } .catalog-actions { width:100%; } .catalog-button { flex:1; } }
+
+  </style>
 </head>
-
 <body>
 
-<div class="container">
-
-<header>
-
-<a class="brand" href="./">
-fshinz <span>/ Revenge Plugins</span>
-</a>
-
-<a
-class="github-link"
-href="https://github.com/fshinz/Revenge-Plugins"
-target="_blank"
-rel="noopener noreferrer"
->
-GitHub
-</a>
-
-</header>
-
-<main>
-
-<section class="hero">
-
-<div class="eyebrow">
-REVENGE PLUGINS
-</div>
-
-<h1>
-Small plugins.<br>
-Useful changes.
-</h1>
-
-<p class="hero-description">
-A collection of plugins made for Revenge.
-Pick a plugin to view its details and installation URL.
-</p>
-
-</section>
-
-<section>
-
-<div class="toolbar">
-
-<div
-id="plugin-count"
-class="plugin-count"
->
-Loading plugins…
-</div>
-
-<input
-id="search"
-class="search"
-type="search"
-placeholder="Search plugins…"
-autocomplete="off"
->
-
-</div>
-
-<div
-id="plugins"
-class="plugins"
->
-
-<div class="empty">
-Loading plugins…
-</div>
-
-</div>
-
-</section>
-
-</main>
-
-<footer>
-
-Built by fshinz ·
-
-<a
-href="https://github.com/fshinz/Revenge-Plugins"
-target="_blank"
-rel="noopener noreferrer"
->
-source on GitHub
-</a>
-
-</footer>
-
-</div>
-
-<div
-id="toast"
-class="toast"
-></div>
-
-<script>
-
-const BASE_URL =
-"https://fshinz.github.io/Revenge-Plugins";
-
-const GITHUB_API =
-"https://api.github.com/repos/fshinz/Revenge-Plugins/contents?ref=gh-pages";
-
-const pluginsContainer =
-document.getElementById("plugins");
-
-const searchInput =
-document.getElementById("search");
-
-const pluginCount =
-document.getElementById("plugin-count");
-
-const toast =
-document.getElementById("toast");
-
-let plugins = [];
-
-/* Escape HTML */
-
-function escapeHtml(value) {
-
-return String(value ?? "")
-.replace(/[&<>"']/g, character => ({
-"&": "&amp;",
-"<": "&lt;",
-">": "&gt;",
-'"': "&quot;",
-"'": "&#039;"
-}[character]));
-
-}
-
-/* Plugin URL */
-
-function getPluginUrl(id) {
-
-return (
-BASE_URL +
-"/" +
-encodeURI(id) +
-"/"
-);
-
-}
-
-/* Toast */
-
-function showToast(message) {
-
-toast.textContent = message;
-
-toast.classList.add("visible");
-
-clearTimeout(showToast.timeout);
-
-showToast.timeout =
-setTimeout(() => {
-
-toast.classList.remove("visible");
-
-}, 1500);
-
-}
-
-/* Copy URL */
-
-async function copyPluginUrl(url, event) {
-
-event.preventDefault();
-event.stopPropagation();
-
-try {
-
-await navigator.clipboard.writeText(url);
-
-showToast("Plugin URL copied");
-
-} catch {
-
-showToast("Couldn't copy URL");
-
-}
-
-}
-
-/* Render plugins */
-
-function renderPlugins() {
-
-const query =
-searchInput.value
-.trim()
-.toLowerCase();
-
-const filtered =
-plugins.filter(plugin => {
-
-return (
-plugin.name
-.toLowerCase()
-.includes(query)
-
-||
-
-plugin.description
-.toLowerCase()
-.includes(query)
-);
-
-});
-
-pluginCount.textContent =
-query
-? `${filtered.length} of ${plugins.length} plugins`
-: `${plugins.length} plugin${plugins.length === 1 ? "" : "s"}`;
-
-if (!filtered.length) {
-
-pluginsContainer.innerHTML = `
-<div class="empty">
-${
-plugins.length
-? "No plugins match that search."
-: "No plugins found."
-}
-</div>
-`;
-
-return;
-
-}
-
-pluginsContainer.innerHTML =
-filtered.map(plugin => {
-
-const url =
-getPluginUrl(plugin.id);
-
-return `
-
-<a
-class="plugin"
-href="${url}"
->
-
-<div class="plugin-header">
-
-<div class="plugin-name">
-${escapeHtml(plugin.name)}
-</div>
-
-<div class="plugin-version">
-${
-plugin.version
-? "v" + escapeHtml(plugin.version)
-: "latest"
-}
-</div>
-
-</div>
-
-<div class="plugin-description">
-${escapeHtml(
-plugin.description ||
-"No description available."
-)}
-</div>
-
-<div class="plugin-footer">
-
-<span>
-${escapeHtml(plugin.id)}
-</span>
-
-<button
-class="copy-button"
-onclick='copyPluginUrl(
-${JSON.stringify(url)},
-event
-)'
->
-Copy URL
-</button>
-
-</div>
-
-</a>
-`;
-
-}).join("");
-
-}
-
-/* Load plugins */
-
-async function loadPlugins() {
-
-try {
-
-const response =
-await fetch(
-GITHUB_API,
-{
-headers: {
-Accept:
-"application/vnd.github+json"
-}
-}
-);
-
-if (!response.ok) {
-throw new Error("GitHub API error");
-}
-
-const files =
-await response.json();
-
-const folders =
-files.filter(file =>
-file.type === "dir" &&
-file.name !== ".github" &&
-!file.name.startsWith(".")
-);
-
-const loaded =
-await Promise.all(
-
-folders.map(async folder => {
-
-try {
-
-const response =
-await fetch(
-`${BASE_URL}/${encodeURI(folder.name)}/manifest.json`
-);
-
-if (!response.ok) {
-return null;
-}
-
-const manifest =
-await response.json();
-
-return {
-
-id:
-folder.name,
-
-name:
-manifest.name ||
-folder.name,
-
-description:
-manifest.description ||
-"",
-
-version:
-manifest.version ||
-""
-
-};
-
-} catch {
-
-return null;
-
-}
-
-})
-
-);
-
-plugins =
-loaded
-.filter(Boolean)
-.sort((a, b) =>
-a.name.localeCompare(
-b.name,
-undefined,
-{
-sensitivity: "base"
-}
-)
-);
-
-renderPlugins();
-
-} catch (error) {
-
-console.error(error);
-
-pluginCount.textContent =
-"Couldn't load plugins";
-
-pluginsContainer.innerHTML = `
-<div class="empty">
-GitHub's API couldn't be reached right now.
-</div>
-`;
-
-}
-
-}
-
-searchInput.addEventListener(
-"input",
-renderPlugins
-);
-
-loadPlugins();
-
-</script>
-
+  <!-- Loading Overlay -->
+  <div class="loading-main-container" id="loading">
+    <svg class="loading-infinity" viewBox="0 0 260 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path class="loading-infinity-track" d="M130 50 C130 15 185 15 185 50 C185 85 130 85 130 50 C130 15 75 15 75 50 C75 85 130 85 130 50 Z"/>
+      <path class="loading-infinity-dash" pathLength="1" d="M130 50 C130 15 185 15 185 50 C185 85 130 85 130 50 C130 15 75 15 75 50 C75 85 130 85 130 50 Z"/>
+    </svg>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <ul class="nav-links">
+        <li><a class="nav-link" href="#home" data-page-link="home"><i class="fa-solid fa-house"></i><span>Home</span></a></li>
+        <li><a class="nav-link" href="#plugins" data-page-link="plugins"><i class="fa-solid fa-puzzle-piece"></i><span>Plugins</span></a></li>
+        <li><a class="nav-link" href="#music" data-page-link="music"><i class="fa-solid fa-music"></i><span>Music</span></a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="standard-container">
+
+    <!-- ============ HOME ============ -->
+    <section class="page" id="page-home" data-page="home">
+
+      <section class="hero" id="home">
+        <div class="avatar-wrap">
+          <img class="avatar" src="https://cdn.discordapp.com/embed/avatars/0.png" alt="fshin avatar">
+          <img class="avatar-decor" src="" alt="" aria-hidden="true">
+        </div>
+        <div class="hero-info">
+          <h1 class="username">@fshin</h1>
+          <p class="role"><span class="presence-dot" id="presence-dot" data-status="offline"></span><span id="presence-text">Offline</span></p>
+          <p class="status" id="kv-desc">busy probably won't respond to dms 💻</p>
+          <div class="chips" id="contact">
+            <span class="chip">
+              <i data-lucide="timer" class="chip-icon"></i>
+              <span id="local-time-text">--:--</span>
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Discord Activity -->
+      <section class="stats" id="home-activity">
+        <div class="stats-divider"></div>
+        <div class="stats-header"><span class="capture-box">Activity</span></div>
+        <div class="activity-grid" id="activity-grid">
+          <p class="media-note">Loading…</p>
+        </div>
+      </section>
+
+      <!-- Social Links -->
+      <section class="stats" id="socials">
+        <div class="stats-divider"></div>
+        <div class="stats-header"><span class="capture-box">Socials</span></div>
+        <div class="social-grid">
+          <a class="social-card" href="https://github.com/fshinz" target="_blank" rel="noopener noreferrer">
+            <span class="social-icon"><i class="fa-brands fa-github"></i></span>
+            <span class="social-info">
+              <span class="social-nick">GitHub</span>
+              <span class="social-handle">@fshinz</span>
+            </span>
+          </a>
+          <a class="social-card" href="https://discord.com/users/1381008677301129257" target="_blank" rel="noopener noreferrer">
+            <span class="social-icon"><i class="fa-brands fa-discord"></i></span>
+            <span class="social-info">
+              <span class="social-nick">Discord</span>
+              <span class="social-handle">@fshin</span>
+            </span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Explore Quick Links -->
+      <section class="stats" id="explore">
+        <div class="stats-divider"></div>
+        <div class="stats-header"><span class="capture-box">Explore</span></div>
+        <div class="explore-grid">
+          <a class="explore-card" href="#plugins" data-page-link="plugins">
+            <span class="explore-icon"><i class="fa-solid fa-puzzle-piece"></i></span>
+            <span class="explore-info">
+              <span class="explore-title">Plugins</span>
+              <span class="explore-sub" id="explore-plugins-sub">Loading plugins count…</span>
+            </span>
+            <i class="fa-solid fa-arrow-right explore-arrow"></i>
+          </a>
+          <a class="explore-card" href="#music" data-page-link="music">
+            <span class="explore-icon"><i class="fa-solid fa-music"></i></span>
+            <span class="explore-info">
+              <span class="explore-title">Music</span>
+              <span class="explore-sub">Scrobbled via shins-</span>
+            </span>
+            <i class="fa-solid fa-arrow-right explore-arrow"></i>
+          </a>
+        </div>
+      </section>
+
+    </section>
+
+    <!-- ============ PLUGINS ============ -->
+    <section class="page" id="page-plugins" data-page="plugins">
+      <div class="page-header">
+        <div class="page-header-text">
+          <h2 class="page-title">Plugins</h2>
+          <p class="page-subtitle">Custom mods and plugins repository</p>
+        </div>
+        <a class="page-link-btn" href="https://github.com/fshinz" target="_blank" rel="noopener noreferrer">
+          <span>GitHub</span>
+          <i class="fa-solid fa-arrow-up-right-from-square"></i>
+        </a>
+      </div>
+
+      <div class="catalog-toolbar">
+        <div class="catalog-meta" id="catalog-meta" aria-live="polite">Catalog status: waiting for first sync…</div>
+        <div class="catalog-actions">
+          <button class="catalog-button" id="refresh-plugins" type="button"><i class="fa-solid fa-rotate"></i> Refresh</button>
+          <a class="catalog-button" href="https://github.com/fshinz/Revenge-Plugins" target="_blank" rel="noopener noreferrer">Source <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+        </div>
+      </div>
+      <input id="search-input" class="search-input" type="search" placeholder="Search repository plugins…" autocomplete="off">
+      <div id="plugins-grid" class="plugins-grid">
+        <div class="empty-state">Loading plugins repository…</div>
+      </div>
+    </section>
+
+    <!-- ============ MUSIC ============ -->
+    <section class="page" id="page-music" data-page="music">
+      <div class="page-header">
+        <div class="page-header-text">
+          <h2 class="page-title">Music</h2>
+          <p class="page-subtitle">Scrobbled with Last.fm (@shins-)</p>
+        </div>
+        <a class="page-link-btn" href="https://www.last.fm/user/shins-" target="_blank" rel="noopener noreferrer">
+          <span>Profile</span>
+          <i class="fa-solid fa-arrow-up-right-from-square"></i>
+        </a>
+      </div>
+
+      <section class="stats" id="lastfm">
+        <div class="lfm-box">
+          <div class="lfm-stats">
+            <div class="lfm-stat">
+              <span class="lfm-stat-label">Total Scrobbles</span>
+              <span class="lfm-stat-value" id="lfm-total">-</span>
+            </div>
+            <div class="lfm-stat">
+              <span class="lfm-stat-label">User</span>
+              <span class="lfm-stat-value">shins-</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="media-section">
+          <h3 class="page-subtitle" style="margin-bottom: 0.5rem;">Recent Tracks</h3>
+          <div class="music-list" id="music-list">
+            <div class="empty-state">Loading scrobbles…</div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <span>© <span id="footer-year"></span> fshinz · Revenge Plugins</span>
+    <span>Plugin catalog synced from GitHub repository builds</span>
+  </footer>
+  <div id="toast" class="toast"></div>
+
+  <script>
+    "use strict";
+
+    // CONFIGURATION
+    const DISCORD_USER_ID = "1381008677301129257";
+    const LASTFM_USER = "shins-";
+    const LASTFM_API_KEY = "f8db374b837c157413583fddba6fdcec"; // Insert Last.fm API Key here
+
+    if (window.lucide) lucide.createIcons();
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.classList.add("visible");
+      clearTimeout(showToast.timer);
+      showToast.timer = setTimeout(() => toast.classList.remove("visible"), 1500);
+    }
+
+    function hideLoader() {
+      const loader = document.getElementById("loading");
+      if (loader && !loader.classList.contains("hidden")) {
+        loader.classList.add("hidden");
+        document.body.classList.add("ready");
+      }
+    }
+    setTimeout(hideLoader, 400);
+
+    /* Router */
+    const VALID_PAGES = ["home", "plugins", "music"];
+
+    function currentPageFromHash() {
+      const raw = (location.hash || "").replace("#", "").trim();
+      if (raw === "projects") return "plugins";
+      return VALID_PAGES.includes(raw) ? raw : "home";
+    }
+
+    function showPage(name, opts = {}) {
+      const target = VALID_PAGES.includes(name) ? name : "home";
+
+      document.querySelectorAll(".page").forEach((sec) => {
+        sec.classList.toggle("active", sec.dataset.page === target);
+      });
+
+      document.querySelectorAll("[data-page-link]").forEach((el) => {
+        if (!el.classList.contains("nav-link")) return;
+        el.classList.toggle("active", el.dataset.pageLink === target);
+      });
+
+      if (target === "plugins") loadPlugins();
+      if (target === "music") loadLastFm();
+
+      if (!opts.skipScroll) {
+        window.scrollTo({ top: 0, behavior: opts.instant ? "auto" : "smooth" });
+      }
+    }
+
+    document.addEventListener("click", (e) => {
+      const link = e.target.closest("[data-page-link]");
+      if (!link) return;
+      let target = link.dataset.pageLink;
+      if (target === "projects") target = "plugins";
+      if (!VALID_PAGES.includes(target)) return;
+      e.preventDefault();
+      if (location.hash !== "#" + target) {
+        history.pushState(null, "", "#" + target);
+      }
+      showPage(target);
+    });
+
+    window.addEventListener("hashchange", () => showPage(currentPageFromHash()));
+
+    /* Clock */
+    const localTimeFormat = new Intl.DateTimeFormat("en-US", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true });
+    function updateLocalTime() {
+      const el = document.getElementById("local-time-text");
+      if (el) el.textContent = localTimeFormat.format(new Date());
+    }
+    updateLocalTime();
+    setInterval(updateLocalTime, 1000);
+
+    /* Universal Discord Asset Resolution */
+    function getDiscordAssetUrl(appId, assetId) {
+      if (!assetId) return "";
+      if (assetId.startsWith("mp:")) return "https://media.discordapp.net/" + assetId.replace("mp:", "");
+      if (assetId.startsWith("spotify:")) return "https://i.scdn.co/image/" + assetId.replace("spotify:", "");
+      if (assetId.startsWith("youtube:")) return "https://i.ytimg.com/vi/" + assetId.replace("youtube:", "") + "/hqdefault.jpg";
+      if (assetId.startsWith("twitch:")) return "https://static-cdn.jtvnw.net/previews-ttv/live_user_" + assetId.replace("twitch:", "") + "-300x300.jpg";
+      return "https://cdn.discordapp.com/app-assets/" + appId + "/" + assetId + ".png";
+    }
+
+    function applyPresence(d) {
+      const dot = document.getElementById("presence-dot");
+      const status = d.discord_status in PRESENCE_COLORS ? d.discord_status : "offline";
+
+      if (dot) dot.style.background = PRESENCE_COLORS[status];
+
+      const text = document.getElementById("presence-text");
+      if (text) text.textContent = PRESENCE_TEXT[status];
+
+      const user = d.discord_user;
+      const avatar = document.querySelector(".avatar");
+      if (user && user.avatar && avatar) {
+        avatar.src = `https://cdn.discordapp.com/avatars/${user.id}/${user.avatar}.png?size=128`;
+      }
+
+      const decor = document.querySelector(".avatar-decor");
+      if (user && user.avatar_decoration_data && user.avatar_decoration_data.asset && decor) {
+        decor.src = `https://cdn.discordapp.com/avatar-decoration-presets/${user.avatar_decoration_data.asset}.png`;
+      }
+
+      renderActivities(d);
+    }
+
+    const PRESENCE_COLORS = { online: "#3ba55d", dnd: "#ed4245", idle: "#faa61a", offline: "#747f8d" };
+    const PRESENCE_TEXT = { online: "Online", dnd: "Do Not Disturb", idle: "Idle", offline: "Offline" };
+
+    function renderActivities(d) {
+      const grid = document.getElementById("activity-grid");
+      if (!grid) return;
+      const activities = d.activities || [];
+      grid.innerHTML = "";
+      
+      if (!activities.length) {
+        grid.innerHTML = '<div class="activity-card"><span class="activity-art"><i class="fa-solid fa-moon"></i></span><div class="activity-body"><div class="activity-name">Nothing</div><div class="activity-details">No current activity</div></div></div>';
+        return;
+      }
+      
+      activities.forEach((act) => {
+        const card = document.createElement("div");
+        card.className = "activity-card";
+        const art = document.createElement("span");
+        art.className = "activity-art";
+        
+        let imgSrc = "";
+        if (act.assets && act.assets.large_image) {
+          imgSrc = getDiscordAssetUrl(act.application_id, act.assets.large_image);
+        } else if (act.assets && act.assets.small_image) {
+          imgSrc = getDiscordAssetUrl(act.application_id, act.assets.small_image);
+        } else if (act.id === "spotify" && d.spotify && d.spotify.album_art_url) {
+          imgSrc = d.spotify.album_art_url;
+        }
+
+        if (imgSrc) {
+          const img = document.createElement("img");
+          img.src = imgSrc;
+          img.onerror = () => { img.remove(); art.innerHTML = '<i class="fa-solid fa-gamepad"></i>'; };
+          art.appendChild(img);
+        } else {
+          const typeIcon = act.type === 2 ? "fa-spotify" : act.type === 0 ? "fa-gamepad" : "fa-star";
+          art.innerHTML = '<i class="fa-brands ' + typeIcon + '"></i>';
+        }
+        
+        const body = document.createElement("div");
+        body.className = "activity-body";
+        const name = document.createElement("div");
+        name.className = "activity-name";
+        name.textContent = act.name || "Unknown";
+        const details = document.createElement("div");
+        details.className = "activity-details";
+        details.textContent = act.details || act.state || "";
+        
+        body.appendChild(name);
+        if (details.textContent) body.appendChild(details);
+        card.appendChild(art);
+        card.appendChild(body);
+        grid.appendChild(card);
+      });
+    }
+
+    let ws = null, heartbeatTimer = null;
+    function openSocket() {
+      if (ws && (ws.readyState === 0 || ws.readyState === 1)) return;
+      ws = new WebSocket("wss://api.lanyard.rest/socket");
+      ws.onopen = () => ws.send(JSON.stringify({ op: 2, d: { subscribe_to_id: DISCORD_USER_ID } }));
+      ws.onmessage = (event) => {
+        let msg;
+        try { msg = JSON.parse(event.data); } catch { return; }
+        if (msg.op === 1 && msg.d && msg.d.heartbeat_interval) {
+          clearInterval(heartbeatTimer);
+          heartbeatTimer = setInterval(() => { if (ws && ws.readyState === 1) ws.send(JSON.stringify({ op: 3, d: null })); }, msg.d.heartbeat_interval);
+        }
+        if (msg.op === 0 && msg.d) {
+          if (msg.t === "INIT_STATE") applyPresence(msg.d[DISCORD_USER_ID] || msg.d);
+          else if (msg.t === "PRESENCE_UPDATE") applyPresence(msg.d);
+        }
+      };
+      ws.onclose = () => { clearInterval(heartbeatTimer); setTimeout(openSocket, 5000); };
+    }
+    openSocket();
+
+    /* Dynamic Plugins Repository Loader — live catalog, safe DOM rendering */
+    let pluginsData = [];
+    let catalogGeneratedAt = null;
+    let catalogFetchInFlight = null;
+    const CATALOG_URL = "./index.json";
+    const CATALOG_REFRESH_MS = 5 * 60 * 1000;
+
+    function setCatalogMeta(message) {
+      const el = document.getElementById("catalog-meta");
+      if (el) el.textContent = message;
+    }
+
+    function updatePluginsSubtitle() {
+      const sub = document.getElementById("explore-plugins-sub");
+      if (sub) sub.textContent = `${pluginsData.length} plugins made for Revenge client`;
+    }
+
+    async function fetchPluginsData(force = false) {
+      if (catalogFetchInFlight) return catalogFetchInFlight;
+      if (!force && pluginsData.length) return pluginsData;
+
+      const refreshButton = document.getElementById("refresh-plugins");
+      if (refreshButton) refreshButton.disabled = true;
+      setCatalogMeta("Syncing latest plugin catalog…");
+
+      catalogFetchInFlight = (async () => {
+        try {
+          const url = `${CATALOG_URL}?_=${Date.now()}`;
+          const res = await fetch(url, { cache: "no-store", headers: { "Accept": "application/json" } });
+          if (!res.ok) throw new Error(`Catalog request failed (${res.status})`);
+          const payload = await res.json();
+
+          // Backward compatibility with the previous array-based index.json.
+          const list = Array.isArray(payload) ? payload : payload.plugins;
+          if (!Array.isArray(list)) throw new Error("Invalid plugin catalog format");
+
+          pluginsData = list.filter(p => p && typeof p.id === "string")
+            .map(p => ({
+              id: p.id,
+              name: String(p.name || p.id),
+              description: String(p.description || ""),
+              version: String(p.version || "latest")
+            }));
+          catalogGeneratedAt = Array.isArray(payload) ? null : payload.generatedAt || null;
+          updatePluginsSubtitle();
+          renderPlugins();
+
+          const generated = catalogGeneratedAt ? new Date(catalogGeneratedAt) : new Date();
+          const dateLabel = Number.isNaN(generated.getTime()) ? "just now" : generated.toLocaleString();
+          setCatalogMeta(`${pluginsData.length} plugins · Catalog generated ${dateLabel} · Checked ${new Date().toLocaleTimeString()}`);
+          return pluginsData;
+        } catch (error) {
+          setCatalogMeta(`Catalog sync failed: ${error.message}`);
+          if (!pluginsData.length) {
+            const grid = document.getElementById("plugins-grid");
+            if (grid) {
+              const state = document.createElement("div");
+              state.className = "empty-state";
+              state.textContent = "Could not load the plugin catalog. Check your connection and try Refresh.";
+              grid.replaceChildren(state);
+            }
+          }
+          return pluginsData;
+        } finally {
+          catalogFetchInFlight = null;
+          if (refreshButton) refreshButton.disabled = false;
+        }
+      })();
+      return catalogFetchInFlight;
+    }
+
+    function renderPlugins() {
+      const grid = document.getElementById("plugins-grid");
+      const search = document.getElementById("search-input");
+      if (!grid) return;
+
+      const query = (search ? search.value : "").trim().toLowerCase();
+      const filtered = pluginsData.filter(p =>
+        p.name.toLowerCase().includes(query) ||
+        p.id.toLowerCase().includes(query) ||
+        p.description.toLowerCase().includes(query)
+      );
+
+      if (!filtered.length) {
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+        empty.textContent = pluginsData.length ? "No plugins match your search." : "No plugins are currently available.";
+        grid.replaceChildren(empty);
+        return;
+      }
+
+      const fragment = document.createDocumentFragment();
+      filtered.forEach(p => {
+        const card = document.createElement("article");
+        card.className = "plugin-card";
+
+        const head = document.createElement("div");
+        head.className = "plugin-head";
+        const title = document.createElement("span");
+        title.className = "plugin-title";
+        title.textContent = p.name;
+        const version = document.createElement("span");
+        version.className = "plugin-ver";
+        version.textContent = p.version === "latest" ? "latest" : `v${p.version}`;
+        head.append(title, version);
+
+        const description = document.createElement("div");
+        description.className = "plugin-desc";
+        description.textContent = p.description || "No description provided.";
+
+        const foot = document.createElement("div");
+        foot.className = "plugin-foot";
+        const id = document.createElement("span");
+        id.className = "plugin-ver";
+        id.textContent = p.id;
+
+        const actions = document.createElement("div");
+        actions.style.display = "flex";
+        actions.style.gap = ".4rem";
+
+        const copy = document.createElement("button");
+        copy.className = "copy-btn";
+        copy.type = "button";
+        copy.textContent = "Copy URL";
+        copy.addEventListener("click", () => copyPluginUrl(`${window.location.origin}${window.location.pathname}${encodeURIComponent(p.id)}/`));
+
+        const source = document.createElement("a");
+        source.className = "copy-btn";
+        source.href = `https://github.com/fshinz/Revenge-Plugins/tree/master/plugins/${encodeURIComponent(p.id)}`;
+        source.target = "_blank";
+        source.rel = "noopener noreferrer";
+        source.textContent = "Source";
+
+        actions.append(copy, source);
+        foot.append(id, actions);
+        card.append(head, description, foot);
+        fragment.appendChild(card);
+      });
+      grid.replaceChildren(fragment);
+    }
+
+    window.copyPluginUrl = async function(url) {
+      try {
+        await navigator.clipboard.writeText(url);
+        showToast("Plugin URL copied!");
+      } catch {
+        showToast("Clipboard unavailable in this browser");
+      }
+    };
+
+    const searchInput = document.getElementById("search-input");
+    if (searchInput) searchInput.addEventListener("input", renderPlugins);
+
+    const refreshButton = document.getElementById("refresh-plugins");
+    if (refreshButton) refreshButton.addEventListener("click", () => fetchPluginsData(true));
+    setInterval(() => fetchPluginsData(true), CATALOG_REFRESH_MS);
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) fetchPluginsData(true);
+    });
+
+    /* Last.fm Scrobble Loader */
+    async function loadLastFm() {
+      const list = document.getElementById("music-list");
+      const totalEl = document.getElementById("lfm-total");
+
+      if (!LASTFM_API_KEY) {
+        if (list) list.innerHTML = `<div class="empty-state">Add your Last.fm API Key to script to fetch scrobbles.</div>`;
+        return;
+      }
+
+      try {
+        const res = await fetch(`https://ws.audioscrobbler.com/2.0/?method=user.getrecenttracks&user=${LASTFM_USER}&api_key=${LASTFM_API_KEY}&format=json&limit=8`);
+        const data = await res.json();
+        
+        if (totalEl) {
+          totalEl.textContent = Number(data.recenttracks?.["@attr"]?.total || 0).toLocaleString();
+        }
+
+        const tracks = data.recenttracks?.track || [];
+        if (list) {
+          list.innerHTML = tracks.map(t => {
+            const isNowPlaying = t["@attr"]?.nowplaying === "true";
+            return `
+              <div class="music-card">
+                <img class="track-art" src="${t.image[2]["#text"] || 'https://via.placeholder.com/48'}" alt="cover">
+                <div class="track-details">
+                  <span class="track-name">${t.name}</span>
+                  <span class="track-artist">${t.artist["#text"]} — ${t.album["#text"] || "Single"}</span>
+                </div>
+                ${isNowPlaying ? '<div class="playing-tag"><i class="fa-solid fa-signal"></i> Listening</div>' : ''}
+              </div>
+            `;
+          }).join("");
+        }
+      } catch {
+        if (list) list.innerHTML = `<div class="empty-state">Unable to load recent tracks.</div>`;
+      }
+    }
+
+    // Prefetch plugin count on boot
+    fetchPluginsData();
+    const footerYear = document.getElementById("footer-year");
+    if (footerYear) footerYear.textContent = new Date().getFullYear();
+    showPage(currentPageFromHash(), { skipScroll: true });
+  </script>
 </body>
 </html>

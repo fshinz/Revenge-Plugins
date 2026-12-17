@@ -16,6 +16,9 @@
 		"vendetta-types": "latest"
 	},
 	"pnpm": {
+		"overrides": {
+			"@swc/helpers": "0.4.14"
+		},
 		"onlyBuiltDependencies": ["@swc/core", "esbuild"],
 		"peerDependencyRules": {
 			"ignoreMissing": [

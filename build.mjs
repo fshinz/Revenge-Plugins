@@ -10,17 +10,9 @@ import swc from "@swc/core";
 
 const extensions = [".js", ".jsx", ".mjs", ".ts", ".tsx", ".cts", ".mts"];
 
-/*
- * ---------------------------------------------------------
- * ROLLUP PLUGINS
- * ---------------------------------------------------------
- */
-
 const plugins = [
     nodeResolve({ extensions }),
-
     commonjs(),
-
     {
         name: "swc",
         async transform(code, id) {
@@ -34,7 +26,7 @@ const plugins = [
             const result = await swc.transform(code, {
                 filename: id,
                 jsc: {
-                    externalHelpers: false, // Prevents missing @swc/helpers runtime errors
+                    externalHelpers: false,
                     parser: {
                         syntax: isTypeScript ? "typescript" : "ecmascript",
                         tsx: isTSX,
@@ -47,63 +39,34 @@ const plugins = [
                 },
             });
 
-            return {
-                code: result.code,
-                map: result.map,
-            };
+            return { code: result.code, map: result.map };
         },
     },
-
-    esbuild({
-        minify: true,
-    }),
+    esbuild({ minify: true }),
 ];
-
-/*
- * ---------------------------------------------------------
- * CLEAN DIST
- * ---------------------------------------------------------
- */
 
 await rm("./dist", { recursive: true, force: true });
 await mkdir("./dist", { recursive: true });
 
-/*
- * ---------------------------------------------------------
- * LOAD PLUGIN PAGE TEMPLATE
- * ---------------------------------------------------------
- */
-
 let pluginPageTemplate;
 try {
     pluginPageTemplate = await readFile("./docs/plugin.html", "utf8");
-} catch (error) {
+} catch {
     console.error("❌ docs/plugin.html could not be found.");
     process.exit(1);
 }
 
-/*
- * ---------------------------------------------------------
- * FIND PLUGINS
- * ---------------------------------------------------------
- */
-
 const pluginFolders = await readdir("./plugins", { withFileTypes: true });
-const pluginsToBuild = pluginFolders.filter((entry) => entry.isDirectory());
-
-/*
- * ---------------------------------------------------------
- * BUILD EVERY PLUGIN
- * ---------------------------------------------------------
- */
+const pluginsToBuild = pluginFolders
+    .filter((entry) => entry.isDirectory())
+    .sort((a, b) => a.name.localeCompare(b.name));
+const pluginRegistry = [];
 
 for (const pluginFolder of pluginsToBuild) {
     const plug = pluginFolder.name;
-
     try {
         const manifestPath = `./plugins/${plug}/manifest.json`;
         let manifest;
-
         try {
             manifest = JSON.parse(await readFile(manifestPath, "utf8"));
         } catch {
@@ -116,12 +79,8 @@ for (const pluginFolder of pluginsToBuild) {
         const outputFile = `${pluginDist}/index.js`;
 
         const bundle = await rollup({
-            input: `./plugins/${plug}/${manifest.main}`,
-            /* 
-             * Tell Rollup that @vendetta modules and React are external
-             * so it maps them properly instead of bundling them or failing.
-             */
-            external: (id) => id.startsWith("@vendetta") || id === "react",
+            input: `./plugins/${plug}/${manifest.main || "index.tsx"}`,
+            external: (id) => id.startsWith("@vendetta") || id.startsWith("@revenge") || id === "react",
             onwarn(warning, warn) {
                 if (warning.code === "CIRCULAR_DEPENDENCY") return;
                 warn(warning);
@@ -135,7 +94,7 @@ for (const pluginFolder of pluginsToBuild) {
             compact: true,
             exports: "named",
             globals(id) {
-                if (id.startsWith("@vendetta")) {
+                if (id.startsWith("@vendetta") || id.startsWith("@revenge")) {
                     return id.substring(1).replace(/\//g, ".");
                 }
                 if (id === "react") return "React";
@@ -145,9 +104,6 @@ for (const pluginFolder of pluginsToBuild) {
 
         await bundle.close();
 
-        /*
-         * HASH & UPDATE MANIFEST
-         */
         const compiledPlugin = await readFile(outputFile);
         manifest.hash = createHash("sha256").update(compiledPlugin).digest("hex");
         manifest.main = "index.js";
@@ -155,29 +111,37 @@ for (const pluginFolder of pluginsToBuild) {
         await writeFile(`${pluginDist}/manifest.json`, JSON.stringify(manifest, null, 2));
         await writeFile(`${pluginDist}/index.html`, pluginPageTemplate);
 
-        console.log(`✅ Successfully built ${manifest.name || plug}!`);
+        pluginRegistry.push({
+            id: plug,
+            name: manifest.name || plug,
+            description: manifest.description || "",
+            version: manifest.version || ""
+        });
+
+        console.log(`✅ Built ${manifest.name || plug}`);
     } catch (error) {
-        console.error(`❌ Failed to build plugin ${plug}`);
-        console.error(error);
+        console.error(`❌ Failed to build plugin ${plug}:`, error);
         process.exit(1);
     }
 }
 
-/*
- * ---------------------------------------------------------
- * COPY MAIN WEBSITE & NOJEKYLL
- * ---------------------------------------------------------
- */
+const catalog = {
+    schemaVersion: 1,
+    repository: "https://github.com/fshinz/Revenge-Plugins",
+    generatedAt: new Date().toISOString(),
+    count: pluginRegistry.length,
+    plugins: pluginRegistry,
+};
+
+await writeFile("./dist/index.json", JSON.stringify(catalog, null, 2));
 
 try {
     const homepage = await readFile("./docs/index.html", "utf8");
     await writeFile("./dist/index.html", homepage);
     await writeFile("./dist/.nojekyll", "");
-} catch (error) {
+} catch {
     console.error("❌ docs/index.html could not be found.");
     process.exit(1);
 }
 
-console.log("\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
-console.log(`✅ Build completed! Built ${pluginsToBuild.length} plugin(s).`);
-console.log("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n");
+console.log(`\n✅ Build completed! Registered ${pluginRegistry.length} plugin(s).\n`);
