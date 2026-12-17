@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#09090b">
+  <title>Private Admin · fshinz</title>
+  <style>
+    :root{color-scheme:dark;--bg:#09090b;--panel:#121216;--line:#29242a;--text:#f4f1f2;--muted:#a39aa0;--red:#ef3340}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#351018 0,transparent 45%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,sans-serif}
+    main{width:min(100% - 32px,1000px);margin:48px auto}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+    h1{font-size:clamp(1.5rem,4vw,2.3rem);margin:0}.muted{color:var(--muted)}.pill{border:1px solid #633039;color:#ff727b;border-radius:99px;padding:5px 10px;font-size:12px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:24px 0}.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+    .value{font:700 2rem ui-monospace,monospace;color:#ff5966;margin-top:8px}.section{margin:26px 0}.section h2{font-size:1rem}
+    table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);font-size:13px}th{color:var(--muted)}
+    .scroll{overflow:auto}.notice{background:#1a1114;border:1px solid #51212a;border-radius:12px;padding:14px;color:#d7c9cd;font-size:13px}
+    button{border:1px solid #74303a;background:#351219;color:#fff;border-radius:9px;padding:9px 13px;cursor:pointer}
+    button:disabled{opacity:.55;cursor:progress}
+    input{border:1px solid #3a3339;background:#0d0d10;color:var(--text);border-radius:9px;padding:9px 12px;font:inherit;min-width:min(100%,320px)}
+    #error{color:#ff7b84;white-space:pre-wrap}
+    #gate{max-width:460px;margin:10vh auto;text-align:center}
+    #gate form{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+    [hidden]{display:none !important}
+  </style>
+</head>
+<body>
+<main>
+  <section id="gate" class="card" hidden>
+    <div class="pill">PRIVATE ADMIN</div>
+    <h1>Analytics overview</h1>
+    <p class="muted">Enter your admin token to continue.</p>
+    <form id="gate-form">
+      <input id="token" type="password" autocomplete="current-password" placeholder="Admin token" aria-label="Admin token" required>
+      <button type="submit">Unlock</button>
+    </form>
+    <div id="gate-error" role="status" aria-live="polite" class="muted" style="margin-top:12px"></div>
+  </section>
+
+  <section id="dashboard" hidden>
+    <div class="top">
+      <div><div class="pill">PRIVATE ADMIN · TOKEN PROTECTED</div><h1>Analytics overview</h1><div class="muted">Revenge Plugins · Privacy-first traffic metrics</div></div>
+      <div style="display:flex;gap:8px"><button id="refresh">Refresh data</button><button id="logout">Lock</button></div>
+    </div>
+    <div id="error" role="status" aria-live="polite"></div>
+    <section class="grid">
+      <div class="card"><div class="muted">Total page views</div><div class="value" id="views">—</div></div>
+      <div class="card"><div class="muted">Daily unique visitors*</div><div class="value" id="unique">—</div></div>
+      <div class="card"><div class="muted">Tracked days</div><div class="value" id="days">—</div></div>
+    </section>
+    <section class="section card"><h2>Daily traffic · Last 30 days</h2><div class="scroll"><table><thead><tr><th>Date (UTC)</th><th>Views</th><th>Daily unique visitors*</th></tr></thead><tbody id="daily"><tr><td colspan="3">Loading…</td></tr></tbody></table></div></section>
+    <section class="section card"><h2>Popular pages</h2><div class="scroll"><table><thead><tr><th>Path</th><th>Views</th><th>Unique visitors*</th></tr></thead><tbody id="pages"><tr><td colspan="3">Loading…</td></tr></tbody></table></div></section>
+    <p class="notice">* Unique visitors are estimated using a daily rotating HMAC of the request IP and user-agent. Raw IP addresses, cookies, session tokens, and authentication credentials are not stored or exposed. The estimate resets each UTC day and is not suitable for identifying individuals.</p>
+  </section>
+</main>
+<script>
+"use strict";
+/* Set this to your deployed Worker origin, e.g. "https://revenge-plugins-analytics.you.workers.dev".
+   While it is empty the dashboard shows a setup notice and makes no network requests. */
+const API_BASE = "";
+const TOKEN_KEY = "cart3r-admin-token";
+
+const $ = (id) => document.getElementById(id);
+const fmt = (n) => Number(n || 0).toLocaleString();
+const token = () => sessionStorage.getItem(TOKEN_KEY) || "";
+function cell(row, value) { const td = document.createElement("td"); td.textContent = String(value ?? ""); row.appendChild(td); }
+
+function showGate(message = "") {
+  $("dashboard").hidden = true;
+  $("gate").hidden = false;
+  $("gate-error").textContent = message;
+  $("token").focus();
+}
+
+function showDashboard() {
+  $("gate").hidden = true;
+  $("dashboard").hidden = false;
+}
+
+async function load() {
+  const error = $("error");
+  error.textContent = "";
+  if (!API_BASE) {
+    showGate("Not configured yet: deploy the Worker, then set API_BASE in docs/admin.html.");
+    return;
+  }
+  const button = $("refresh");
+  button.disabled = true;
+  try {
+    const response = await fetch(`${API_BASE}/api/admin/stats`, {
+      cache: "no-store",
+      headers: { Authorization: `Bearer ${token()}` }
+    });
+    if (response.status === 401 || response.status === 403) {
+      sessionStorage.removeItem(TOKEN_KEY);
+      showGate(token() ? "That token was rejected." : "Token required.");
+      return;
+    }
+    if (!response.ok) throw new Error(`Analytics API returned HTTP ${response.status}.`);
+    const data = await response.json();
+    showDashboard();
+    $("views").textContent = fmt(data.totals?.totalViews);
+    $("unique").textContent = fmt(data.totals?.uniqueVisitors);
+    $("days").textContent = fmt(data.totals?.activeDays);
+    const daily = $("daily"); daily.replaceChildren();
+    (data.daily || []).forEach((item) => { const tr = document.createElement("tr"); cell(tr, item.day); cell(tr, fmt(item.views)); cell(tr, fmt(item.uniqueVisitors)); daily.appendChild(tr); });
+    if (!daily.children.length) { const tr = document.createElement("tr"); cell(tr, "No data collected yet"); daily.appendChild(tr); }
+    const pages = $("pages"); pages.replaceChildren();
+    (data.popularPages || []).forEach((item) => { const tr = document.createElement("tr"); cell(tr, item.path); cell(tr, fmt(item.views)); cell(tr, fmt(item.uniqueVisitors)); pages.appendChild(tr); });
+    if (!pages.children.length) { const tr = document.createElement("tr"); cell(tr, "No data collected yet"); pages.appendChild(tr); }
+  } catch (e) {
+    showDashboard();
+    error.textContent = e.message;
+  } finally {
+    button.disabled = false;
+  }
+}
+
+$("gate-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const value = $("token").value.trim();
+  if (!value) return;
+  sessionStorage.setItem(TOKEN_KEY, value);
+  $("token").value = "";
+  load();
+});
+$("refresh").addEventListener("click", load);
+$("logout").addEventListener("click", () => { sessionStorage.removeItem(TOKEN_KEY); showGate("Locked."); });
+
+if (!API_BASE) showGate("Not configured yet: deploy the Worker, then set API_BASE in docs/admin.html.");
+else if (token()) load();
+else showGate();
+</script>
+</body>
+</html>
