@@ -79,8 +79,12 @@ beacon then makes no request at all) and optionally set `API_BASE = ""` in `docs
 
 ### Last.fm
 
-The music widgets do **not** contain an API key. They call the Worker's `/api/lastfm` proxy, which
-adds the key from the `LASTFM_API_KEY` secret server-side and caches for 60 s. A static site cannot
-hide a key — anything in `index.html` is downloaded by every visitor, private repo or not.
+The site no longer shows live scrobbles: Last.fm now requires a **Pro subscription** for the
+`user.getrecenttracks` and `user.getinfo` methods (error 33), and its old keyless RSS feed is gone
+(404). The Music page links to the profile instead.
+
+No key ever lives in the page. A `GET /api/lastfm` proxy exists in the Worker and reads the
+`LASTFM_API_KEY` secret server-side (plus a 60 s cache), so a Pro key would work without exposing
+anything — a static site cannot hide a key, private repo or not.
 
 Setup, bindings and troubleshooting are documented in [`cloudflare/README.md`](./cloudflare/README.md).

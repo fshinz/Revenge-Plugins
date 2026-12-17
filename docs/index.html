@@ -370,20 +370,19 @@
         <div class="lfm-box">
           <div class="lfm-stats">
             <div class="lfm-stat">
-              <span class="lfm-stat-label">Total Scrobbles</span>
-              <span class="lfm-stat-value" id="lfm-total">-</span>
-            </div>
-            <div class="lfm-stat">
-              <span class="lfm-stat-label">User</span>
+              <span class="lfm-stat-label">Last.fm</span>
               <span class="lfm-stat-value">shins-</span>
             </div>
           </div>
-        </div>
-
-        <div class="media-section">
-          <h3 class="page-subtitle" style="margin-bottom: 0.5rem;">Recent Tracks</h3>
-          <div class="music-list" id="music-list">
-            <div class="empty-state">Loading scrobbles…</div>
+          <div class="media-section">
+            <h3 class="page-subtitle" style="margin-bottom: 0.5rem;">Recent Tracks</h3>
+            <div class="empty-state">
+              Live scrobbles are unavailable: Last.fm now requires a Pro subscription for its API.
+              <br>
+              <a href="https://www.last.fm/user/shins-" target="_blank" rel="noopener noreferrer" style="color: var(--accent);">
+                Open my Last.fm profile <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              </a>
+            </div>
           </div>
         </div>
       </section>
@@ -404,7 +403,6 @@
     const DISCORD_USER_ID = "1381008677301129257";
     /* All third-party calls go through the Worker, so no API key ever reaches the browser. */
     const WORKER_ORIGIN = "https://revenge-plugins-analytics.fshinz.workers.dev";
-    const LASTFM_USER = "shins-";
 
     if (window.lucide) lucide.createIcons();
 
@@ -448,7 +446,6 @@
       });
 
       if (target === "plugins") loadPlugins();
-      if (target === "music") loadLastFm();
 
       if (!opts.skipScroll) {
         window.scrollTo({ top: 0, behavior: opts.instant ? "auto" : "smooth" });
@@ -748,41 +745,6 @@
     document.addEventListener("visibilitychange", () => {
       if (!document.hidden) fetchPluginsData(true);
     });
-
-    /* Last.fm Scrobble Loader */
-    async function loadLastFm() {
-      const list = document.getElementById("music-list");
-      const totalEl = document.getElementById("lfm-total");
-
-      try {
-        const res = await fetch(`${WORKER_ORIGIN}/api/lastfm?user=${encodeURIComponent(LASTFM_USER)}&limit=8`);
-        if (!res.ok) throw new Error(`lastfm ${res.status}`);
-        const data = await res.json();
-        
-        if (totalEl) {
-          totalEl.textContent = Number(data.recenttracks?.["@attr"]?.total || 0).toLocaleString();
-        }
-
-        const tracks = data.recenttracks?.track || [];
-        if (list) {
-          list.innerHTML = tracks.map(t => {
-            const isNowPlaying = t["@attr"]?.nowplaying === "true";
-            return `
-              <div class="music-card">
-                <img class="track-art" src="${t.image[2]["#text"] || 'https://via.placeholder.com/48'}" alt="cover">
-                <div class="track-details">
-                  <span class="track-name">${t.name}</span>
-                  <span class="track-artist">${t.artist["#text"]} — ${t.album["#text"] || "Single"}</span>
-                </div>
-                ${isNowPlaying ? '<div class="playing-tag"><i class="fa-solid fa-signal"></i> Listening</div>' : ''}
-              </div>
-            `;
-          }).join("");
-        }
-      } catch {
-        if (list) list.innerHTML = `<div class="empty-state">Unable to load recent tracks.</div>`;
-      }
-    }
 
     /* Privacy-first page-view counter.
        Leave ANALYTICS_ENDPOINT empty and nothing at all is collected — no request is made. */
