@@ -1,0 +1,24 @@
+name = "revenge-plugins-analytics"
+main = "worker.js"
+compatibility_date = "2026-12-17"
+
+# Free *.workers.dev hostname is enabled by default — no custom domain needed.
+workers_dev = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "revenge-plugins-analytics"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+
+[vars]
+# Only this origin may post page views.
+SITE_ORIGIN = "https://fshinz.github.io"
+
+# Secrets are NOT set here. Add them in the dashboard, or with:
+#   npx wrangler secret put ANALYTICS_HMAC_SECRET
+#   npx wrangler secret put ADMIN_TOKEN
+#
+# Optional Cloudflare Access hardening (see README.md):
+# ACCESS_TEAM_DOMAIN = "https://YOUR-TEAM.cloudflareaccess.com"
+# ACCESS_AUD = "REPLACE_WITH_ACCESS_APPLICATION_AUD"
+# ADMIN_EMAILS = "YOUR_EMAIL@example.com"
