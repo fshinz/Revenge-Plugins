@@ -59,11 +59,21 @@ The output is written to `dist/`, which you can serve with any static file serve
 - `.nojekyll` files are kept so GitHub Pages serves the files as-is, without Jekyll processing.
 - The GitHub Pages source should stay set to the `gh-pages` branch.
 
-## Optional analytics
+## Analytics (private, on by default)
 
-`cloudflare/` holds an optional, privacy-first page-view counter plus a private admin
-dashboard (`/admin.html`). It is **off by default**: `ANALYTICS_ENDPOINT` in `docs/index.html`
-is empty, so the live site makes no analytics request at all.
+The site counts page views with a small Worker in [`cloudflare/`](./cloudflare) — free
+Cloudflare plan, no custom domain needed.
 
-To turn it on, follow [`cloudflare/README.md`](./cloudflare/README.md) — free Cloudflare plan,
-no custom domain needed, then set the Worker URL in `docs/index.html` and `docs/admin.html`.
+- **Public site** posts one view per page load to
+  `https://revenge-plugins-analytics.fshinz.workers.dev/api/track`.
+- **Private dashboard** lives at
+  [`/admin.html`](https://fshinz.github.io/Revenge-Plugins/admin.html) and opens only with the
+  `ADMIN_TOKEN` secret. Nothing is rendered on any failed or unauthorised request.
+
+What a view stores: the UTC day, the page path, and an HMAC of (day + IP + user-agent) that
+rotates every day. No raw IP addresses, no cookies, no fingerprints, no session data — which is
+why the dashboard shows "unique visitors" but never an IP.
+
+To turn analytics off completely, set `ANALYTICS_ENDPOINT = ""` in `docs/index.html` (the
+beacon then makes no request at all) and optionally set `API_BASE = ""` in `docs/admin.html`.
+Setup, bindings and troubleshooting are documented in [`cloudflare/README.md`](./cloudflare/README.md).
