@@ -1,23 +1,21 @@
-/**
- * Privacy-first analytics API for Revenge Plugins.
- *
- * Routes
- *   POST /api/track        Public, aggregate page-view collection.
- *   GET  /api/admin/stats  Admin endpoint, guarded by a bearer token.
- *
- * Bindings / variables (set these in the Cloudflare dashboard, or via wrangler):
- *   DB                     D1 database binding
- *   ANALYTICS_HMAC_SECRET  secret, long random string (hashes the visitor key)
- *   ADMIN_TOKEN            secret, the password the admin page asks for
- *   SITE_ORIGIN            var, comma-separated allowed origins
- *                          default: https://fshinz.github.io
- *
- * Optional (only if you later put Cloudflare Access in front of the Worker):
- *   ACCESS_TEAM_DOMAIN, ACCESS_AUD, ADMIN_EMAILS
- *   When Access is configured, a valid Access JWT is accepted as well as the token.
- *
- * Nothing here stores raw IP addresses, cookies, or user identifiers.
- */
+// Privacy-first analytics API for Revenge Plugins.
+//
+// Routes
+//   POST /api/track        public, aggregate page-view collection
+//   GET  /api/admin/stats  admin endpoint, guarded by a bearer token
+//   GET  /                 health check
+//
+// Settings (Cloudflare dashboard > Worker > Settings > Variables and Secrets):
+//   DB                     D1 database binding
+//   ANALYTICS_HMAC_SECRET  secret, long random string (hashes the visitor key)
+//   ADMIN_TOKEN            secret, the password the admin page asks for
+//   SITE_ORIGIN            var, allowed origin, e.g. https://fshinz.github.io
+//
+// Optional, only if you put Cloudflare Access in front of the Worker later:
+//   ACCESS_TEAM_DOMAIN, ACCESS_AUD, ADMIN_EMAILS
+//   A valid Access JWT is then accepted in addition to the bearer token.
+//
+// Nothing here stores raw IP addresses, cookies, or user identifiers.
 
 const DEFAULT_ORIGIN = "https://fshinz.github.io";
 
