@@ -144,4 +144,12 @@ try {
     process.exit(1);
 }
 
+/* Admin dashboard is optional: it only works once the analytics Worker is deployed. */
+try {
+    const adminPage = await readFile("./docs/admin.html", "utf8");
+    await writeFile("./dist/admin.html", adminPage);
+} catch {
+    console.warn("⚠️ docs/admin.html not found — skipping admin dashboard.");
+}
+
 console.log(`\n✅ Build completed! Registered ${pluginRegistry.length} plugin(s).\n`);

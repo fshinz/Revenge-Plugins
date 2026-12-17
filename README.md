@@ -58,3 +58,12 @@ The output is written to `dist/`, which you can serve with any static file serve
 
 - `.nojekyll` files are kept so GitHub Pages serves the files as-is, without Jekyll processing.
 - The GitHub Pages source should stay set to the `gh-pages` branch.
+
+## Optional analytics
+
+`cloudflare/` holds an optional, privacy-first page-view counter plus a private admin
+dashboard (`/admin.html`). It is **off by default**: `ANALYTICS_ENDPOINT` in `docs/index.html`
+is empty, so the live site makes no analytics request at all.
+
+To turn it on, follow [`cloudflare/README.md`](./cloudflare/README.md) — free Cloudflare plan,
+no custom domain needed, then set the Worker URL in `docs/index.html` and `docs/admin.html`.
