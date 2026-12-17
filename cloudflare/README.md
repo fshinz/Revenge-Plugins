@@ -38,6 +38,8 @@ Worker → **Settings → Variables and Secrets** (older dashboards: **Settings 
 | Secret   | `ANALYTICS_HMAC_SECRET` | long random string (`openssl rand -hex 32`)  |
 | Secret   | `ADMIN_TOKEN`           | the password you will type in the dashboard  |
 | Variable | `SITE_ORIGIN`           | `https://fshinz.github.io`                   |
+| Secret   | `LASTFM_API_KEY`        | your Last.fm API key (optional)              |
+| Variable | `LASTFM_USER`           | `shins-` — pins the proxy to one user (optional) |
 
 Redeploy after adding them so the bindings take effect.
 
@@ -83,17 +85,32 @@ npx wrangler secret put ADMIN_TOKEN
 npx wrangler deploy
 ```
 
+## Last.fm proxy
+
+The site never holds a Last.fm API key. It calls `GET /api/lastfm?user=<name>&limit=<1-20>` and the
+Worker adds the key server-side, caching the response for 60 s.
+
+- Set the `LASTFM_API_KEY` **secret**. Without it the endpoint returns `503` and the music widget
+  shows an empty state.
+- Set `LASTFM_USER` to pin the proxy to your own profile — otherwise anyone can query any user
+  through your key (both are read-only, but pinning keeps your rate limit yours).
+- If a key was ever committed to the repo or shipped in the page, treat it as public and create a
+  fresh app key at https://www.last.fm/api/account/create — removing it from the code does not
+  remove it from git history or from visitors' caches.
+
 ## Endpoints
 
 | Method | Path                | Auth                          |
 | ------ | ------------------- | ----------------------------- |
 | `POST` | `/api/track`        | none (origin-restricted)      |
 | `GET`  | `/api/admin/stats`  | `Authorization: Bearer <token>` or Access JWT |
+| `GET`  | `/api/lastfm`       | none (key stays server-side)  |
 | `GET`  | `/`                 | none, health check            |
 
 ## Tests
 
 ```sh
+node cloudflare/test-worker.mjs       # routes, CORS, auth, last.fm proxy (19 checks)
 node cloudflare/test-admin-gate.mjs   # dashboard stays locked on every non-200 path
 ```
 
