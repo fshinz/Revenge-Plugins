@@ -205,7 +205,11 @@ export default {
 
     if (url.pathname === "/api/admin/stats" && request.method === "GET") {
       const admin = await identifyAdmin(request, env);
-      if (!admin) return json(request, env, { error: "Unauthorized" }, 401);
+      if (!admin) {
+        // Slow down token guessing. Still just a plain 401, no hints.
+        await new Promise((resolve) => setTimeout(resolve, 400));
+        return json(request, env, { error: "Unauthorized" }, 401);
+      }
 
       const [totals, daily, paths, recent] = await Promise.all([
         env.DB.prepare(
