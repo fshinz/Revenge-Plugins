@@ -359,7 +359,6 @@
     <div class="explore-title">Explore</div>
     <div class="tab-nav">
       <button class="tab-btn active" data-tab="plugins" onclick="switchTab('plugins')">Plugins</button>
-      <button class="tab-btn" data-tab="lastfm" onclick="switchTab('lastfm')">Last.fm</button>
     </div>
   </div>
 
@@ -372,14 +371,6 @@
     </div>
   </div>
 
-  <!-- TAB 2: LAST.FM -->
-  <div id="view-lastfm" class="view-content">
-    <div id="lastfm-banner" class="info-banner">Loading scrobble statistics…</div>
-    <div id="music-list" class="music-list">
-      <div class="empty-state">Loading scrobbles…</div>
-    </div>
-  </div>
-
 </div>
 
 <div id="toast" class="toast"></div>
@@ -387,10 +378,6 @@
 <script>
   // CONFIGURATION
   const DISCORD_USER_ID = "1381008677301129257";
-  /* Last.fm is proxied by the Worker, so no API key is exposed in the page. */
-  const WORKER_ORIGIN = "https://revenge-plugins-analytics.fshinz.workers.dev";
-  const LASTFM_USER = "shins-";
-
   const toast = document.getElementById("toast");
   let pluginsData = [];
 
@@ -460,7 +447,6 @@
     document.querySelectorAll(".tab-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.tab === tab));
     document.querySelectorAll(".view-content").forEach(view => view.classList.toggle("active", view.id === `view-${tab}`));
     
-    if (tab === "lastfm") loadLastFm();
   }
 
   // 4. PLUGINS LOADER & RENDERER
@@ -524,42 +510,7 @@
 
   document.getElementById("search-input").addEventListener("input", renderPlugins);
 
-  // 5. LAST.FM SCROBBLES & TOTAL COUNT LOADER
-  async function loadLastFm() {
-    const list = document.getElementById("music-list");
-    const banner = document.getElementById("lastfm-banner");
 
-    try {
-      const res = await fetch(`${WORKER_ORIGIN}/api/lastfm?user=${encodeURIComponent(LASTFM_USER)}&limit=8`);
-      if (!res.ok) throw new Error(`lastfm ${res.status}`);
-      const data = await res.json();
-      
-      const totalScrobbles = Number(data.recenttracks?.["@attr"]?.total || 0).toLocaleString();
-      banner.innerHTML = `<strong>${totalScrobbles} total scrobbles</strong> recorded on Last.fm for <strong>${LASTFM_USER}</strong>`;
-
-      const tracks = data.recenttracks?.track || [];
-      list.innerHTML = tracks.map(t => {
-        const isNowPlaying = t["@attr"]?.nowplaying === "true";
-        return `
-          <div class="music-card">
-            <img class="track-art" src="${t.image[2]["#text"] || 'https://via.placeholder.com/48'}" alt="cover">
-            <div class="track-details">
-              <span class="track-name">${escapeHtml(t.name)}</span>
-              <span class="track-artist">${escapeHtml(t.artist["#text"])} — ${escapeHtml(t.album["#text"] || "Single")}</span>
-            </div>
-            ${isNowPlaying ? '<div class="playing-tag"><i class="fa-solid fa-signal"></i> Listening now</div>' : ''}
-          </div>
-        `;
-      }).join("");
-
-    } catch {
-      banner.textContent = "Failed to load Last.fm scrobble stats.";
-      list.innerHTML = `<div class="empty-state">Unable to load recent tracks.</div>`;
-    }
-  }
-
-  // INITIALIZE
-  loadPlugins();
 </script>
 
 </body>
