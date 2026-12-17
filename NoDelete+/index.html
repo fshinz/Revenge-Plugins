@@ -1,927 +1,570 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
-    <meta charset="UTF-8">
-
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
-
-    <meta
-        name="theme-color"
-        content="#0b0c0f"
-    >
-
-    <title>Revenge Plugin</title>
-
-
-    <style>
-
-        :root {
-
-            --background: #0b0c0f;
-            --surface: #111318;
-
-            --border: #242833;
-            --border-hover: #363c49;
-
-            --text: #f1f3f5;
-            --muted: #9299a6;
-            --dim: #666d79;
-
-            --max-width: 850px;
-
-        }
-
-
-        * {
-            box-sizing: border-box;
-        }
-
-
-        html {
-            background: var(--background);
-        }
-
-
-        body {
-
-            margin: 0;
-
-            min-height: 100vh;
-
-            background:
-                radial-gradient(
-                    circle at 50% -20%,
-                    rgba(255,255,255,.045),
-                    transparent 35%
-                ),
-                var(--background);
-
-            color: var(--text);
-
-            font-family:
-                Inter,
-                ui-sans-serif,
-                system-ui,
-                -apple-system,
-                BlinkMacSystemFont,
-                "Segoe UI",
-                sans-serif;
-
-            font-size: 15px;
-            line-height: 1.6;
-
-        }
-
-
-        a {
-            color: inherit;
-            text-decoration: none;
-        }
-
-
-        .container {
-
-            width:
-                min(
-                    calc(100% - 40px),
-                    var(--max-width)
-                );
-
-            margin: auto;
-
-        }
-
-
-        /* Header */
-
-        header {
-
-            height: 72px;
-
-            display: flex;
-
-            align-items: center;
-
-            justify-content: space-between;
-
-            border-bottom:
-                1px solid var(--border);
-
-        }
-
-
-        .brand {
-
-            font-weight: 700;
-
-            letter-spacing: -.02em;
-
-        }
-
-
-        .brand span {
-
-            color: var(--muted);
-
-            font-weight: 500;
-
-        }
-
-
-        .github {
-
-            color: var(--muted);
-
-            font-size: 14px;
-
-        }
-
-
-        .github:hover {
-            color: var(--text);
-        }
-
-
-        /* Back */
-
-        .back {
-
-            display: inline-flex;
-
-            margin-top: 45px;
-
-            color: var(--muted);
-
-            font-size: 14px;
-
-        }
-
-
-        .back:hover {
-            color: var(--text);
-        }
-
-
-        /* Hero */
-
-        .hero {
-
-            padding:
-                28px 0 48px;
-
-        }
-
-
-        .plugin-id {
-
-            margin-bottom: 13px;
-
-            color: var(--dim);
-
-            font-family:
-                ui-monospace,
-                SFMono-Regular,
-                Menlo,
-                monospace;
-
-            font-size: 12px;
-
-            text-transform: uppercase;
-
-            letter-spacing: .08em;
-
-        }
-
-
-        h1 {
-
-            margin:
-                0 0 15px;
-
-            font-size:
-                clamp(
-                    36px,
-                    6vw,
-                    54px
-                );
-
-            line-height: 1.05;
-
-            letter-spacing: -.045em;
-
-        }
-
-
-        .description {
-
-            max-width: 680px;
-
-            margin: 0;
-
-            color: var(--muted);
-
-            font-size: 17px;
-
-        }
-
-
-        .badges {
-
-            display: flex;
-
-            flex-wrap: wrap;
-
-            gap: 8px;
-
-            margin-top: 22px;
-
-        }
-
-
-        .badge {
-
-            padding:
-                5px 9px;
-
-            background: var(--surface);
-
-            border:
-                1px solid var(--border);
-
-            border-radius: 6px;
-
-            color: var(--muted);
-
-            font-size: 12px;
-
-        }
-
-
-        /* Sections */
-
-        .section {
-
-            padding:
-                30px 0;
-
-            border-top:
-                1px solid var(--border);
-
-        }
-
-
-        h2 {
-
-            margin:
-                0 0 14px;
-
-            font-size: 15px;
-
-        }
-
-
-        /* Install */
-
-        .install {
-
-            display: flex;
-
-            gap: 9px;
-
-        }
-
-
-        .url {
-
-            flex: 1;
-
-            min-width: 0;
-
-            padding:
-                12px 13px;
-
-            background: var(--surface);
-
-            border:
-                1px solid var(--border);
-
-            border-radius: 8px;
-
-            color: var(--muted);
-
-            font-family:
-                ui-monospace,
-                SFMono-Regular,
-                Menlo,
-                monospace;
-
-            font-size: 12px;
-
-            white-space: nowrap;
-
-            overflow-x: auto;
-
-        }
-
-
-        button {
-
-            padding:
-                0 15px;
-
-            background:
-                #e9edf2;
-
-            border: 0;
-
-            border-radius: 8px;
-
-            color:
-                #0b0c0f;
-
-            font-weight: 650;
-
-            cursor: pointer;
-
-        }
-
-
-        button:hover {
-            background: white;
-        }
-
-
-        /* Authors */
-
-        .authors {
-
-            display: flex;
-
-            flex-wrap: wrap;
-
-            gap: 8px;
-
-        }
-
-
-        .author {
-
-            padding:
-                5px 9px;
-
-            background:
-                var(--surface);
-
-            border:
-                1px solid var(--border);
-
-            border-radius: 6px;
-
-            color: var(--muted);
-
-            font-size: 13px;
-
-        }
-
-
-        /* Source */
-
-        .source {
-
-            color: var(--muted);
-
-        }
-
-
-        .source:hover {
-            color: var(--text);
-        }
-
-
-        /* Error */
-
-        .error {
-
-            padding:
-                70px 0;
-
-            color: var(--muted);
-
-        }
-
-
-        /* Toast */
-
-        .toast {
-
-            position: fixed;
-
-            left: 50%;
-
-            bottom: 24px;
-
-            transform:
-                translateX(-50%)
-                translateY(10px);
-
-            padding:
-                8px 13px;
-
-            background:
-                #f1f3f5;
-
-            color:
-                #0b0c0f;
-
-            border-radius: 7px;
-
-            font-size: 13px;
-
-            font-weight: 600;
-
-            opacity: 0;
-
-            pointer-events: none;
-
-            transition: .18s;
-
-        }
-
-
-        .toast.show {
-
-            opacity: 1;
-
-            transform:
-                translateX(-50%)
-                translateY(0);
-
-        }
-
-
-        /* Mobile */
-
-        @media(max-width:650px) {
-
-            .container {
-
-                width:
-                    min(
-                        calc(100% - 28px),
-                        var(--max-width)
-                    );
-
-            }
-
-
-            header {
-                height: 62px;
-            }
-
-
-            .install {
-
-                flex-direction: column;
-
-            }
-
-
-            .install button {
-
-                height: 42px;
-
-            }
-
-        }
-
-    </style>
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0c0f">
+  <title>fshinz</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --background: #0b0c0f;
+      --surface: #111318;
+      --surface-hover: #151820;
+      --border: #242833;
+      --border-hover: #363c49;
+      --text: #f1f3f5;
+      --muted: #9299a6;
+      --dim: #666d79;
+      --max-width: 900px;
+      
+      /* Status Colors */
+      --status-online: #23a55a;
+      --status-idle: #f0b232;
+      --status-dnd: #f23f43;
+      --status-offline: #80848e;
+    }
+
+    * { box-sizing: border-box; }
+    html { background: var(--background); }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at 50% -20%, rgba(255, 255, 255, 0.045), transparent 35%), var(--background);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+
+    .container {
+      width: min(calc(100% - 40px), var(--max-width));
+      margin: 0 auto;
+      padding: 40px 0 60px;
+    }
+
+    /* Profile Header & Discord Presence */
+    .profile-header {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+
+    .avatar-wrapper {
+      position: relative;
+      width: 80px;
+      height: 80px;
+      flex-shrink: 0;
+    }
+
+    .avatar {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      object-fit: cover;
+    }
+
+    .status-indicator {
+      position: absolute;
+      bottom: 2px;
+      right: 2px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--status-offline);
+      border: 3.5px solid var(--background);
+    }
+
+    .status-indicator.online { background: var(--status-online); }
+    .status-indicator.idle { background: var(--status-idle); }
+    .status-indicator.dnd { background: var(--status-dnd); }
+    .status-indicator.offline { background: var(--status-offline); }
+
+    .user-info h1 {
+      margin: 0;
+      font-size: 28px;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+    }
+
+    .user-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+
+    .meta-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Profile Link Cards */
+    .profile-cards {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    .card-link {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      transition: all 0.15s ease;
+    }
+
+    .card-link:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-hover);
+      transform: translateY(-1px);
+    }
+
+    .card-link i {
+      font-size: 20px;
+      color: var(--muted);
+    }
+
+    .card-link-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-link-title {
+      font-weight: 600;
+      font-size: 15px;
+    }
+
+    .card-link-sub {
+      color: var(--dim);
+      font-size: 12.5px;
+    }
+
+    /* Section Divider */
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 36px 0;
+    }
+
+    /* Navigation Tabs */
+    .explore-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+
+    .explore-title {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .tab-nav {
+      display: flex;
+      gap: 8px;
+      background: var(--surface);
+      padding: 4px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    .tab-btn {
+      padding: 6px 14px;
+      border-radius: 6px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover { color: var(--text); }
+    .tab-btn.active {
+      background: var(--border);
+      color: var(--text);
+    }
+
+    /* Dynamic Views */
+    .view-content { display: none; }
+    .view-content.active { display: block; }
+
+    /* Info Banners */
+    .info-banner {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+
+    /* Plugins Grid */
+    .search-input {
+      width: 100%;
+      padding: 11px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      outline: none;
+      color: var(--text);
+      margin-bottom: 16px;
+    }
+    .search-input:focus { border-color: var(--border-hover); }
+
+    .plugins-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .plugin-card {
+      display: flex;
+      flex-direction: column;
+      padding: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      transition: all 0.15s ease;
+    }
+
+    .plugin-card:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-hover);
+      transform: translateY(-1px);
+    }
+
+    .plugin-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .plugin-title { font-weight: 650; font-size: 15.5px; }
+    .plugin-ver { color: var(--dim); font-family: monospace; font-size: 12px; }
+    .plugin-desc { margin: 8px 0 16px; color: var(--muted); font-size: 13.5px; flex-grow: 1; }
+    .plugin-foot { display: flex; justify-content: space-between; align-items: center; color: var(--dim); font-size: 12px; }
+
+    .copy-btn {
+      padding: 5px 9px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .copy-btn:hover { color: var(--text); border-color: var(--border-hover); }
+
+    /* Last.fm Scrobbles */
+    .music-list { display: flex; flex-direction: column; gap: 10px; }
+    .music-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .track-art { width: 48px; height: 48px; border-radius: 6px; object-fit: cover; }
+    .track-details { flex-grow: 1; display: flex; flex-direction: column; }
+    .track-name { font-weight: 600; font-size: 14.5px; }
+    .track-artist { color: var(--muted); font-size: 13px; }
+    .playing-tag { color: var(--text); font-size: 12px; font-weight: 600; display: flex; align-items: center; gap: 6px; }
+
+    .empty-state {
+      padding: 40px; text-align: center; color: var(--muted); border: 1px dashed var(--border); border-radius: 10px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(10px);
+      padding: 8px 14px; background: #f1f3f5; color: #0b0c0f; border-radius: 7px;
+      font-size: 13px; font-weight: 600; opacity: 0; pointer-events: none; transition: 0.18s ease;
+    }
+    .toast.visible { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 650px) {
+      .profile-cards, .plugins-grid { grid-template-columns: 1fr; }
+      .profile-header { flex-direction: column; align-items: flex-start; gap: 14px; }
+    }
+  </style>
 </head>
-
-
 <body>
-
 
 <div class="container">
 
+  <!-- DISCORD PRESENCE & PROFILE HEADER -->
+  <header class="profile-header">
+    <div class="avatar-wrapper">
+      <img id="avatar" class="avatar" src="https://cdn.discordapp.com/embed/avatars/0.png" alt="Avatar">
+      <div id="status-dot" class="status-indicator offline" title="Offline"></div>
+    </div>
 
-    <header>
+    <div class="user-info">
+      <h1>fshinz</h1>
+      <div class="user-meta">
+        <div class="meta-item">
+          <i class="fa-solid fa-clock"></i>
+          <span id="local-time">--:-- --</span>
+        </div>
+        <span>•</span>
+        <div class="meta-item">
+          <i class="fa-solid fa-circle-dot"></i>
+          <span id="status-text">Connecting…</span>
+        </div>
+      </div>
+    </div>
+  </header>
 
-        <a
-            class="brand"
-            href="../"
-        >
-            fshinz
-            <span>/ Revenge Plugins</span>
-        </a>
+  <!-- PROFILE CARDS -->
+  <div class="profile-cards">
+    <a class="card-link" href="https://discord.com/users/1381008677301129257" target="_blank" rel="noopener noreferrer">
+      <i class="fa-brands fa-discord"></i>
+      <div class="card-link-text">
+        <span class="card-link-title">Discord Profile</span>
+        <span class="card-link-sub">@fshinz</span>
+      </div>
+    </a>
 
+    <a class="card-link" href="https://github.com/fshinz" target="_blank" rel="noopener noreferrer">
+      <i class="fa-brands fa-github"></i>
+      <div class="card-link-text">
+        <span class="card-link-title">GitHub Profile</span>
+        <span class="card-link-sub">fshinz</span>
+      </div>
+    </a>
+  </div>
 
-        <a
-            class="github"
-            href="https://github.com/fshinz/Revenge-Plugins"
-            target="_blank"
-            rel="noopener noreferrer"
-        >
-            GitHub
-        </a>
+  <div class="divider"></div>
 
-    </header>
+  <!-- EXPLORE SECTION -->
+  <div class="explore-header">
+    <div class="explore-title">Explore</div>
+    <div class="tab-nav">
+      <button class="tab-btn active" data-tab="plugins" onclick="switchTab('plugins')">Plugins</button>
+      <button class="tab-btn" data-tab="lastfm" onclick="switchTab('lastfm')">Last.fm</button>
+    </div>
+  </div>
 
+  <!-- TAB 1: PLUGINS -->
+  <div id="view-plugins" class="view-content active">
+    <div id="plugins-banner" class="info-banner">Loading plugins overview…</div>
+    <input id="search-input" class="search-input" type="search" placeholder="Search plugins…" autocomplete="off">
+    <div id="plugins-grid" class="plugins-grid">
+      <div class="empty-state">Loading plugins repository…</div>
+    </div>
+  </div>
 
-    <main id="app">
-
-
-        <a
-            class="back"
-            href="../"
-        >
-            ← All plugins
-        </a>
-
-
-        <section class="hero">
-
-            <div
-                id="plugin-id"
-                class="plugin-id"
-            >
-                PLUGIN
-            </div>
-
-
-            <h1 id="plugin-name">
-                Loading…
-            </h1>
-
-
-            <p
-                id="description"
-                class="description"
-            ></p>
-
-
-            <div
-                id="badges"
-                class="badges"
-            ></div>
-
-        </section>
-
-
-        <section class="section">
-
-            <h2>
-                Installation
-            </h2>
-
-
-            <div class="install">
-
-                <div
-                    id="plugin-url"
-                    class="url"
-                ></div>
-
-
-                <button id="copy">
-                    Copy URL
-                </button>
-
-            </div>
-
-        </section>
-
-
-        <section class="section">
-
-            <h2>
-                Authors
-            </h2>
-
-
-            <div
-                id="authors"
-                class="authors"
-            ></div>
-
-        </section>
-
-
-        <section class="section">
-
-            <a
-                id="source"
-                class="source"
-                target="_blank"
-                rel="noopener noreferrer"
-            >
-                View source on GitHub →
-            </a>
-
-        </section>
-
-
-    </main>
-
-
-    <div
-        id="toast"
-        class="toast"
-    ></div>
-
+  <!-- TAB 2: LAST.FM -->
+  <div id="view-lastfm" class="view-content">
+    <div id="lastfm-banner" class="info-banner">Loading scrobble statistics…</div>
+    <div id="music-list" class="music-list">
+      <div class="empty-state">Loading scrobbles…</div>
+    </div>
+  </div>
 
 </div>
 
+<div id="toast" class="toast"></div>
 
 <script>
+  // CONFIGURATION
+  const DISCORD_USER_ID = "1381008677301129257";
+  const LASTFM_USER = "shins-";
+  const LASTFM_API_KEY = "YOUR_LASTFM_API_KEY"; // Insert key here
 
+  const toast = document.getElementById("toast");
+  let pluginsData = [];
 
-/*
-    The folder name from:
-
-    /Revenge-Plugins/NoDelete+/
-
-    becomes:
-
-    NoDelete+
-*/
-
-
-const pluginName =
-    decodeURIComponent(
-        location.pathname
-            .replace(/\/+$/, "")
-            .split("/")
-            .pop() || ""
-    );
-
-
-const toast =
-    document.getElementById("toast");
-
-
-function showToast(message) {
-
-    toast.textContent = message;
-
-    toast.classList.add("show");
-
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.add("visible");
     clearTimeout(showToast.timer);
+    showToast.timer = setTimeout(() => toast.classList.remove("visible"), 1500);
+  }
 
-    showToast.timer =
-        setTimeout(
-            () => toast.classList.remove("show"),
-            1500
-        );
+  function escapeHtml(val) {
+    return String(val ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;" }[c]));
+  }
 
-}
+  // 1. LIVE TIMEZONE CLOCK
+  function updateTime() {
+    const now = new Date();
+    document.getElementById("local-time").textContent = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  }
+  setInterval(updateTime, 1000);
+  updateTime();
 
+  // 2. DISCORD LANYARD PRESENCE API
+  function initLanyard() {
+    const ws = new WebSocket("wss://api.lanyard.rest/socket");
+    
+    ws.onmessage = (event) => {
+      const data = JSON.parse(event.data);
+      
+      if (data.op === 1) {
+        ws.send(JSON.stringify({
+          op: 2,
+          d: { subscribe_to_id: DISCORD_USER_ID }
+        }));
+      }
 
-async function copyUrl() {
-
-    const url =
-        document.getElementById(
-            "plugin-url"
-        ).textContent;
-
-
-    try {
-
-        await navigator.clipboard.writeText(url);
-
-        showToast("Plugin URL copied");
-
-    } catch {
-
-        showToast("Couldn't copy URL");
-
-    }
-
-}
-
-
-async function loadPlugin() {
-
-    try {
-
-        /*
-            Each plugin has:
-
-            /PluginName/manifest.json
-        */
-
-        const response =
-            await fetch(
-                "./manifest.json"
-            );
-
-
-        if (!response.ok) {
-
-            throw new Error(
-                "manifest.json not found"
-            );
-
+      if (data.t === "INIT_STATE" || data.t === "PRESENCE_UPDATE") {
+        const p = data.d;
+        const status = p.discord_status || "offline";
+        
+        // Avatar setup
+        if (p.discord_user?.avatar) {
+          document.getElementById("avatar").src = `https://cdn.discordapp.com/avatars/${DISCORD_USER_ID}/${p.discord_user.avatar}.png?size=160`;
         }
 
+        // Status indicator dot and text
+        const dot = document.getElementById("status-dot");
+        dot.className = `status-indicator ${status}`;
+        dot.title = status.toUpperCase();
 
-        const manifest =
-            await response.json();
+        const statusMap = {
+          online: "Online on Discord",
+          idle: "Idle",
+          dnd: "Do Not Disturb",
+          offline: "Offline"
+        };
+        document.getElementById("status-text").textContent = statusMap[status] || "Offline";
+      }
+    };
 
+    ws.onclose = () => setTimeout(initLanyard, 5000);
+  }
+  initLanyard();
 
-        const name =
-            manifest.name ||
-            pluginName ||
-            "Revenge Plugin";
+  // 3. TAB NAVIGATION
+  function switchTab(tab) {
+    document.querySelectorAll(".tab-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.tab === tab));
+    document.querySelectorAll(".view-content").forEach(view => view.classList.toggle("active", view.id === `view-${tab}`));
+    
+    if (tab === "lastfm") loadLastFm();
+  }
 
+  // 4. PLUGINS LOADER & RENDERER
+  async function loadPlugins() {
+    const grid = document.getElementById("plugins-grid");
+    const banner = document.getElementById("plugins-banner");
 
-        const version =
-            manifest.version ||
-            "";
+    try {
+      const res = await fetch("./index.json");
+      if (!res.ok) throw new Error();
+      pluginsData = await res.json();
 
+      banner.innerHTML = `<strong>${pluginsData.length} total plugins</strong> made by me for revenge cord a modified discord client`;
 
-        const description =
-            manifest.description ||
-            "No description available.";
+      renderPlugins();
+    } catch {
+      banner.textContent = "Unable to load plugins repository data.";
+      grid.innerHTML = `<div class="empty-state">Could not load index.json.</div>`;
+    }
+  }
 
+  function renderPlugins() {
+    const grid = document.getElementById("plugins-grid");
+    const query = document.getElementById("search-input").value.trim().toLowerCase();
 
-        const url =
-            "https://fshinz.github.io/Revenge-Plugins/" +
-            encodeURI(pluginName) +
-            "/";
+    const filtered = pluginsData.filter(p => p.name.toLowerCase().includes(query) || p.description.toLowerCase().includes(query));
 
-
-        document.title =
-            name +
-            " · Revenge Plugins";
-
-
-        document.getElementById(
-            "plugin-id"
-        ).textContent =
-            pluginName;
-
-
-        document.getElementById(
-            "plugin-name"
-        ).textContent =
-            name;
-
-
-        document.getElementById(
-            "description"
-        ).textContent =
-            description;
-
-
-        document.getElementById(
-            "plugin-url"
-        ).textContent =
-            url;
-
-
-        document.getElementById(
-            "copy"
-        ).addEventListener(
-            "click",
-            copyUrl
-        );
-
-
-        document.getElementById(
-            "badges"
-        ).innerHTML = `
-
-            ${
-                version
-                    ? `
-                        <span class="badge">
-                            v${escapeHtml(version)}
-                        </span>
-                    `
-                    : ""
-            }
-
-            <span class="badge">
-                Revenge plugin
-            </span>
-
-        `;
-
-
-        const authors =
-            Array.isArray(
-                manifest.authors
-            )
-                ? manifest.authors
-                : [];
-
-
-        document.getElementById(
-            "authors"
-        ).innerHTML =
-
-            authors.length
-
-                ? authors
-                    .map(author => {
-
-                        const authorName =
-                            typeof author === "string"
-                                ? author
-                                : author.name;
-
-                        return `
-                            <span class="author">
-                                ${escapeHtml(
-                                    authorName ||
-                                    "Unknown"
-                                )}
-                            </span>
-                        `;
-
-                    })
-                    .join("")
-
-                : `
-                    <span class="description">
-                        No author information.
-                    </span>
-                `;
-
-
-        /*
-            GitHub source link
-        */
-
-        document.getElementById(
-            "source"
-        ).href =
-            "https://github.com/fshinz/Revenge-Plugins/tree/master/" +
-            encodeURI(pluginName);
-
-
-    } catch (error) {
-
-        console.error(error);
-
-
-        document.getElementById(
-            "app"
-        ).innerHTML = `
-
-            <a
-                class="back"
-                href="../"
-            >
-                ← All plugins
-            </a>
-
-
-            <div class="error">
-
-                <h1>
-                    Plugin not found
-                </h1>
-
-                <p>
-                    There is no valid
-                    manifest.json at this URL.
-                </p>
-
-            </div>
-
-        `;
-
+    if (!filtered.length) {
+      grid.innerHTML = `<div class="empty-state">No plugins match your search query.</div>`;
+      return;
     }
 
-}
+    grid.innerHTML = filtered.map(plugin => {
+      const url = `${window.location.origin}${window.location.pathname}${plugin.id}/`;
+      return `
+        <a class="plugin-card" href="./${encodeURIComponent(plugin.id)}/">
+          <div class="plugin-head">
+            <span class="plugin-title">${escapeHtml(plugin.name)}</span>
+            <span class="plugin-ver">${plugin.version ? "v" + escapeHtml(plugin.version) : "latest"}</span>
+          </div>
+          <div class="plugin-desc">${escapeHtml(plugin.description || "No description available.")}</div>
+          <div class="plugin-foot">
+            <span>${escapeHtml(plugin.id)}</span>
+            <button class="copy-btn" onclick="copyPluginUrl('${url}', event)">Copy URL</button>
+          </div>
+        </a>
+      `;
+    }).join("");
+  }
 
+  async function copyPluginUrl(url, event) {
+    event.preventDefault();
+    event.stopPropagation();
+    try {
+      await navigator.clipboard.writeText(url);
+      showToast("Plugin URL copied!");
+    } catch {
+      showToast("Failed to copy URL");
+    }
+  }
 
-/* Escape HTML */
+  document.getElementById("search-input").addEventListener("input", renderPlugins);
 
-function escapeHtml(value) {
+  // 5. LAST.FM SCROBBLES & TOTAL COUNT LOADER
+  async function loadLastFm() {
+    const list = document.getElementById("music-list");
+    const banner = document.getElementById("lastfm-banner");
 
-    return String(value ?? "")
-        .replace(/[&<>"']/g, character => ({
-            "&": "&amp;",
-            "<": "&lt;",
-            ">": "&gt;",
-            '"': "&quot;",
-            "'": "&#039;"
-        }[character]));
+    if (!LASTFM_API_KEY || LASTFM_API_KEY === "f8db374b837c157413583fddba6fdcec") {
+      banner.textContent = "Last.fm integration requires an API key.";
+      list.innerHTML = `<div class="empty-state">Add your Last.fm API Key to script to fetch scrobbles.</div>`;
+      return;
+    }
 
-}
+    try {
+      const res = await fetch(`https://ws.audioscrobbler.com/2.0/?method=user.getrecenttracks&user=${LASTFM_USER}&api_key=${LASTFM_API_KEY}&format=json&limit=8`);
+      const data = await res.json();
+      
+      const totalScrobbles = Number(data.recenttracks?.["@attr"]?.total || 0).toLocaleString();
+      banner.innerHTML = `<strong>${totalScrobbles} total scrobbles</strong> recorded on Last.fm for <strong>${LASTFM_USER}</strong>`;
 
+      const tracks = data.recenttracks?.track || [];
+      list.innerHTML = tracks.map(t => {
+        const isNowPlaying = t["@attr"]?.nowplaying === "true";
+        return `
+          <div class="music-card">
+            <img class="track-art" src="${t.image[2]["#text"] || 'https://via.placeholder.com/48'}" alt="cover">
+            <div class="track-details">
+              <span class="track-name">${escapeHtml(t.name)}</span>
+              <span class="track-artist">${escapeHtml(t.artist["#text"])} — ${escapeHtml(t.album["#text"] || "Single")}</span>
+            </div>
+            ${isNowPlaying ? '<div class="playing-tag"><i class="fa-solid fa-signal"></i> Listening now</div>' : ''}
+          </div>
+        `;
+      }).join("");
 
-loadPlugin();
+    } catch {
+      banner.textContent = "Failed to load Last.fm scrobble stats.";
+      list.innerHTML = `<div class="empty-state">Unable to load recent tracks.</div>`;
+    }
+  }
 
+  // INITIALIZE
+  loadPlugins();
 </script>
-
 
 </body>
 </html>

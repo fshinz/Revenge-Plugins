@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "repository": "https://github.com/fshinz/Revenge-Plugins",
+  "generatedAt": "2026-12-17T10:41:44.529Z",
+  "count": 15,
+  "plugins": [
+    {
+      "id": "BetterInbox",
+      "name": "BetterInbox",
+      "description": "Categorizes Discord notifications into clean tabs with filters for mentions, replies, and reactions.",
+      "version": ""
+    },
+    {
+      "id": "CrashesUrApp",
+      "name": "ThisWillCrash YourDiscord",
+      "description": "This will crash your discord, you fucking dumbass.",
+      "version": ""
+    },
+    {
+      "id": "EmbedCreator",
+      "name": "EmbedCreator",
+      "description": "create embeds using→ /embed-create .",
+      "version": ""
+    },
+    {
+      "id": "FastCopyUserID",
+      "name": "fast Copy User ID",
+      "description": "Adds a button to the message long press context menu to copy the message author's user ID faster.",
+      "version": ""
+    },
+    {
+      "id": "GuildLurk",
+      "name": "GuildLurk",
+      "description": "Join guilds without appearing in member list",
+      "version": ""
+    },
+    {
+      "id": "InfoCommands",
+      "name": "InfoCommands",
+      "description": "commands to Get user, server, and invite information",
+      "version": ""
+    },
+    {
+      "id": "LastOnlineTracker",
+      "name": "LastOnlineTracker",
+      "description": "Shows 'Active X ago' under usernames in the member list, DM list, and DM header once they go offline.",
+      "version": ""
+    },
+    {
+      "id": "MetroInspector ",
+      "name": "Metro Inspector",
+      "description": "Inspect, search, and copy Metro module exports and property types ,helpful plugin for plugin devs.",
+      "version": ""
+    },
+    {
+      "id": "MoveForwardButton",
+      "name": "Move Forward Button",
+      "description": "Repositions Discord's native Forward button to sit directly under Copy User ID in the message long press context menu.",
+      "version": ""
+    },
+    {
+      "id": "NoDelete+",
+      "name": "NoDelete+",
+      "description": "a modified version of \"NoDelete and antied\"",
+      "version": ""
+    },
+    {
+      "id": "NoMentionCount",
+      "name": "NoMentionCount",
+      "description": "Hide mention counts for specific channels and servers.",
+      "version": ""
+    },
+    {
+      "id": "PlatformSpoof",
+      "name": "Platform Spoofer",
+      "description": "Spoof your online platform status to appear on Desktop, Web, Meta Quest, or Console.",
+      "version": ""
+    },
+    {
+      "id": "Plugin-Commands",
+      "name": "PluginCommands",
+      "description": "Manage, install, uninstall, and open plugin settings directly via slash commands.",
+      "version": "1.0.0"
+    },
+    {
+      "id": "ServerInfo",
+      "name": "Server Info",
+      "description": "Displays detailed server information when long pressing a guild icon on sidebar.",
+      "version": ""
+    },
+    {
+      "id": "ValidUser",
+      "name": "ValidUser",
+      "description": "Fixes unresolved user mentions like @unknown-user to a normal clickable mention.",
+      "version": ""
+    }
+  ]
+}
