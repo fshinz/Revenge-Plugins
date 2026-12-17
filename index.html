@@ -788,10 +788,8 @@
     }
 
     /* Privacy-first page-view counter.
-       Leave ANALYTICS_ENDPOINT empty and nothing at all is collected — no request is made.
-       To enable it: deploy cloudflare/worker.js, then set this to
-       "https://<your-worker>.workers.dev/api/track". */
-    const ANALYTICS_ENDPOINT = "";
+       Leave ANALYTICS_ENDPOINT empty and nothing at all is collected — no request is made. */
+    const ANALYTICS_ENDPOINT = "https://revenge-plugins-analytics.fshinz.workers.dev/api/track";
     function recordPageView() {
       if (!ANALYTICS_ENDPOINT) return;
       if (location.protocol === "file:" || !/^https?:$/.test(location.protocol)) return;

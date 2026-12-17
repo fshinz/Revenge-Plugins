@@ -55,9 +55,9 @@
 </main>
 <script>
 "use strict";
-/* Set this to your deployed Worker origin, e.g. "https://revenge-plugins-analytics.you.workers.dev".
-   While it is empty the dashboard shows a setup notice and makes no network requests. */
-const API_BASE = "";
+/* Your deployed Worker origin. Leave it empty to disable the dashboard entirely
+   (it then shows a setup notice and makes no network requests). */
+const API_BASE = "https://revenge-plugins-analytics.fshinz.workers.dev";
 const TOKEN_KEY = "cart3r-admin-token";
 
 const $ = (id) => document.getElementById(id);
